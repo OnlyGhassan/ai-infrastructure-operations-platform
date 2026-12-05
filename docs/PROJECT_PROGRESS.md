@@ -5,9 +5,9 @@ Started: 2026-12-05
 Maximum duration: 3 days
 Initial focused work budget: 24 hours
 
-## Current phase: Phase A
+## Current phase: Phase B
 
-Status: Phase 0 verified. Phase A ready to begin.
+Status: Phase A verified. Phase B ready to begin.
 
 ## Completed
 
@@ -47,9 +47,11 @@ Status: Phase 0 verified. Phase A ready to begin.
 
 ## Pending
 
-- Commit initial infrastructure milestone.
-- Acquire and inspect AI4I dataset.
-- Implement reproducible ML training and evaluation.
+- Commit Phase A milestone.
+- Implement FastAPI inference service.
+- Implement PostgreSQL prediction persistence.
+- Build and test the inference container.
+- Verify health, validation and dependency failure behavior.
 - Install Power BI Desktop before Phase G.
 
 ## Roadmap
@@ -57,8 +59,8 @@ Status: Phase 0 verified. Phase A ready to begin.
 | Phase | Description | Status |
 |---|---|---|
 | 0 | Environment and setup | VERIFIED |
-| A | ML and evaluation | NEXT |
-| B | API, database and Docker | NOT STARTED |
+| A | ML and evaluation | VERIFIED |
+| B | API, database and Docker | NEXT |
 | C | Kubernetes deployment | NOT STARTED |
 | D | HPA and load testing | NOT STARTED |
 | E | Monitoring and recovery | NOT STARTED |
@@ -69,6 +71,84 @@ Status: Phase 0 verified. Phase A ready to begin.
 
 ## Next checkpoint
 
-AI4I dataset inspection, reproducible ML pipeline and held-out evaluation.
+Working containerized API with verified persistence.
 
 Focused elapsed time has not yet been measured.
+
+## Phase A: Dataset and EDA checkpoint
+
+Date: 2026-12-05
+
+- Installed pinned ML dependencies successfully.
+- pip check reported no broken requirements.
+- Created requirements-ml.lock.txt.
+- Downloaded official UCI AI4I dataset.
+- Recorded dataset SHA-256.
+- Verified 10,000 observations and 14 columns.
+- Found zero missing values and duplicate rows.
+- Found zero repeated feature rows.
+- Selected six legitimate input features.
+- Excluded identifiers and failure outcome columns.
+- Created stratified 80/20 split using seed 42.
+- Development set: 8,000 observations.
+- Held-out test set: 2,000 observations.
+- Development failures: 271 (3.3875%).
+- Generated eight EDA and metadata exports.
+- Repeated inspection with consistent reported results.
+
+### Analytical findings
+
+- Air/process temperature correlation: 0.876.
+- Rotational speed/torque correlation: -0.874.
+- Failure observations show higher mean torque
+  and tool wear.
+- Product type L has the highest observed failure rate.
+- These are benchmark associations, not causal findings.
+
+### Next verification
+
+Review cross-validation, selected model, threshold,
+held-out metrics and artifact reload results.
+
+## Phase A: Final verified model results
+
+- Selected model: Random Forest, 150 trees.
+- Model version: ai4i-v1-d82acad3512b
+- Training observations: 8000.
+- Held-out observations: 2000.
+- Cross-validation: 5 stratified folds.
+- Mean CV average precision: 0.7285.
+- CV average precision standard deviation: 0.0187.
+- Development-selected threshold: 0.3882993034587934.
+- Accuracy: 0.9795.
+- Precision: 0.6957.
+- Recall: 0.7059.
+- F1: 0.7007.
+- Average precision: 0.7387.
+- ROC-AUC: 0.9661.
+- True positives: 48.
+- True negatives: 1911.
+- False positives: 21.
+- False negatives: 20.
+- Complete training execution: 3.001 seconds.
+- Final selected model fitting: approximately 0.425 seconds.
+- Serialized artifact: 1395186 bytes.
+- Artifact reload verification: PASS.
+- Kubernetes remained healthy during training.
+
+### Limitations
+
+- Synthetic benchmark, not real data-center telemetry.
+- Random split measures within-benchmark performance.
+- Failure score is not a calibrated probability.
+- 20 of 68 actual test failures were missed.
+- No further tuning against the held-out test set.
+
+### Evidence
+
+- analytics/exports/model_cv_results.csv
+- analytics/exports/model_cv_folds.csv
+- analytics/exports/model_test_results.csv
+- analytics/exports/heldout_predictions.csv
+- artifacts/model_metadata.json
+- requirements-ml.lock.txt

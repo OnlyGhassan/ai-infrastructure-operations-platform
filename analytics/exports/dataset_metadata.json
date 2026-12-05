@@ -1,0 +1,35 @@
+{
+  "dataset": "AI4I 2020 Predictive Maintenance Dataset",
+  "source": "https://doi.org/10.24432/C5HS5C",
+  "license": "CC BY 4.0",
+  "sha256": "dc6630cd9b1f0f853922fad78a1b6436570d3f1ec863f1dd5c4340ac56bc8a8e",
+  "rows": 10000,
+  "columns": 14,
+  "missing_values": 0,
+  "duplicate_rows": 0,
+  "duplicate_ids": 0,
+  "repeated_feature_rows": 0,
+  "features": [
+    "Type",
+    "Air temperature [K]",
+    "Process temperature [K]",
+    "Rotational speed [rpm]",
+    "Torque [Nm]",
+    "Tool wear [min]"
+  ],
+  "excluded_columns": [
+    "UDI",
+    "Product ID",
+    "TWF",
+    "HDF",
+    "PWF",
+    "OSF",
+    "RNF"
+  ],
+  "target": "Machine failure",
+  "random_seed": 42,
+  "training_rows": 8000,
+  "test_rows": 2000,
+  "split_method": "stratified random 80/20",
+  "eda_scope": "development set"
+}

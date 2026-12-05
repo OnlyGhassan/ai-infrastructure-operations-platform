@@ -1,0 +1,16 @@
+model,fold,average_precision
+dummy_baseline,1,0.03375
+dummy_baseline,2,0.03375
+dummy_baseline,3,0.03375
+dummy_baseline,4,0.03375
+dummy_baseline,5,0.034375
+logistic_regression,1,0.412864658180239
+logistic_regression,2,0.5700096443504111
+logistic_regression,3,0.4492900174509511
+logistic_regression,4,0.3772187166167254
+logistic_regression,5,0.39760829007125925
+random_forest,1,0.7163536311421744
+random_forest,2,0.7554623467657726
+random_forest,3,0.7369976585100524
+random_forest,4,0.7005328427420923
+random_forest,5,0.7333656909014535

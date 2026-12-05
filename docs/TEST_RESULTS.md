@@ -25,8 +25,8 @@ Evidence: actual terminal outputs supplied by the developer.
 
 | ID | Description | Status |
 |---|---|---|
-| ML-01 | Data quality and leakage | NOT RUN |
-| ML-02 | Model evaluation | NOT RUN |
+| ML-01 | Data quality and leakage | PASS |
+| ML-02 | Model evaluation | PASS |
 | API-01 | Inference and persistence | NOT RUN |
 | K8S-01 | Kubernetes deployment | NOT RUN |
 | K8S-02 | Persistent storage | NOT RUN |
@@ -45,3 +45,68 @@ Evidence: actual terminal outputs supplied by the developer.
 
 GPU visibility is not proof of CUDA computation,
 GPU inference or Kubernetes GPU allocation.
+
+## ML-01: Dataset inspection
+
+- Date: 2026-12-05
+- Command: python ml/inspect_dataset.py
+- Result: PASS
+- Expected schema: verified.
+- Missing values: 0.
+- Duplicate feature rows: 0.
+- Excluded leakage columns: verified.
+- Stratified development/test split: verified.
+- Evidence: analytics/exports/dataset_metadata.json
+- Split evidence: data/split.csv
+- Dataset hash: data/ai4i.sha256
+
+ML-02 was subsequently executed and verified.
+
+## ML-02: Model evaluation
+
+- Date: 2026-12-05
+- Command: python ml/train_model.py
+- Result: PASS
+
+## Phase A: Final verified model results
+
+- Selected model: Random Forest, 150 trees.
+- Model version: ai4i-v1-d82acad3512b
+- Training observations: 8000.
+- Held-out observations: 2000.
+- Cross-validation: 5 stratified folds.
+- Mean CV average precision: 0.7285.
+- CV average precision standard deviation: 0.0187.
+- Development-selected threshold: 0.3882993034587934.
+- Accuracy: 0.9795.
+- Precision: 0.6957.
+- Recall: 0.7059.
+- F1: 0.7007.
+- Average precision: 0.7387.
+- ROC-AUC: 0.9661.
+- True positives: 48.
+- True negatives: 1911.
+- False positives: 21.
+- False negatives: 20.
+- Complete training execution: 3.001 seconds.
+- Final selected model fitting: approximately 0.425 seconds.
+- Serialized artifact: 1395186 bytes.
+- Artifact reload verification: PASS.
+- Kubernetes remained healthy during training.
+
+### Limitations
+
+- Synthetic benchmark, not real data-center telemetry.
+- Random split measures within-benchmark performance.
+- Failure score is not a calibrated probability.
+- 20 of 68 actual test failures were missed.
+- No further tuning against the held-out test set.
+
+### Evidence
+
+- analytics/exports/model_cv_results.csv
+- analytics/exports/model_cv_folds.csv
+- analytics/exports/model_test_results.csv
+- analytics/exports/heldout_predictions.csv
+- artifacts/model_metadata.json
+- requirements-ml.lock.txt

@@ -1,0 +1,39 @@
+{
+  "model_version": "ai4i-v1-d82acad3512b",
+  "model_type": "random_forest",
+  "classification_threshold": 0.3882993034587934,
+  "features": [
+    "Type",
+    "Air temperature [K]",
+    "Process temperature [K]",
+    "Rotational speed [rpm]",
+    "Torque [Nm]",
+    "Tool wear [min]"
+  ],
+  "target": "Machine failure",
+  "random_seed": 42,
+  "training_rows": 8000,
+  "test_rows": 2000,
+  "cv_folds": 5,
+  "selection_metric": "mean_cv_average_precision",
+  "threshold_selection": "development_oof_f1",
+  "scikit_learn_version": "1.7.2",
+  "dataset_sha256": "dc6630cd9b1f0f853922fad78a1b6436570d3f1ec863f1dd5c4340ac56bc8a8e",
+  "model_sha256": "d82acad3512b5387ad27dd7b4cf54ee50485df2af88faacdc97be7214cd10b41",
+  "trained_at_utc": "2026-12-05T14:10:08.366002+00:00",
+  "test_metrics": {
+    "threshold": 0.3882993034587934,
+    "accuracy": 0.9795,
+    "precision": 0.6956521739130435,
+    "recall": 0.7058823529411765,
+    "f1": 0.7007299270072993,
+    "average_precision": 0.7387369147825066,
+    "roc_auc": 0.9661239495798319,
+    "true_negatives": 1911,
+    "false_positives": 21,
+    "false_negatives": 20,
+    "true_positives": 48
+  },
+  "score_calibrated": false,
+  "scope": "Synthetic benchmark classification"
+}

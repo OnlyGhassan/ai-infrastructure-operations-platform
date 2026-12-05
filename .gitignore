@@ -27,3 +27,6 @@ CAREER_CONTEXT.md
 # Operating system
 .DS_Store
 Thumbs.db
+
+# Locally generated serialized ML artifacts
+artifacts/*.joblib
