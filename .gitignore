@@ -1,0 +1,29 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Private configuration and credentials
+.env
+.env.*
+!.env.example
+.local/
+*.pem
+*.key
+kubeconfig*
+
+# Generated and sensitive artifacts
+*.dump
+*.backup
+*.log
+data/raw/
+
+# Private planning documents
+PROJECT_MASTER_PROMPT.md
+CAREER_CONTEXT.md
+
+# Operating system
+.DS_Store
+Thumbs.db
