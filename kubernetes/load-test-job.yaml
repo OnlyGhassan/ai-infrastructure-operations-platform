@@ -1,0 +1,60 @@
+apiVersion: batch/v1
+kind: Job
+
+metadata:
+  generateName: aiops-load-
+  namespace: aiops
+
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 210
+
+  template:
+    metadata:
+      labels:
+        app: aiops-load-test
+
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+
+      containers:
+        - name: load-generator
+          image: aiops-inference:v1
+          imagePullPolicy: Never
+
+          command:
+            - python
+            - /load/load_test.py
+
+          resources:
+            requests:
+              cpu: 100m
+              memory: 64Mi
+            limits:
+              cpu: "1"
+              memory: 128Mi
+
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+
+          volumeMounts:
+            - name: load-script
+              mountPath: /load
+              readOnly: true
+
+      volumes:
+        - name: load-script
+          configMap:
+            name: aiops-load-script

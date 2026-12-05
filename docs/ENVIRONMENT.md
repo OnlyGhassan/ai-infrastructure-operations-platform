@@ -109,3 +109,10 @@ Complete dependency versions: requirements-api.lock.txt.
 
 Docker Compose validation completed successfully.
 Both application and database services operated correctly.
+
+## Autoscaling components
+
+- Metrics Server: v0.9.1.
+- Horizontal Pod Autoscaler API: autoscaling/v2.
+- Resource Metrics API: metrics.k8s.io/v1beta1.
+- Metrics Server kubelet TLS verification disabled for this local lab.

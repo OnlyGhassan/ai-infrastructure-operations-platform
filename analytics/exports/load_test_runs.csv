@@ -1,0 +1,2 @@
+run_id,started_at_utc,duration_seconds,workers,requests_total,successful_requests,unsuccessful_requests,success_rate,requests_per_second,p50_ms,p95_ms,p99_ms,peak_ready_replicas,database_rows_added,status
+20261205T194416784398Z,2026-12-05T19:44:16.784375+00:00,150.00935404900156,8,11726,11726,0,1.0,78.16845872271155,19.720224998309277,80.9730410001066,147.74825800122926,4,11726,PASS

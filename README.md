@@ -71,3 +71,19 @@ See [Kubernetes smoke evidence](docs/evidence/phase-c-smoke.json)
 and [persistence evidence](docs/evidence/phase-c-persistence.json).
 
 This is a single-node infrastructure lab, not a production HA cluster.
+
+## Verified autoscaling and performance
+
+During a bounded 150-second in-cluster inference experiment:
+
+- Kubernetes automatically scaled the API from 2 to 4 replicas
+  and returned it to 2 after the load ended.
+- 11,726 prediction requests succeeded with zero observed failures.
+- Throughput: 78.17 requests/second.
+- p95 client-observed latency: 80.97 ms.
+- Net new PostgreSQL records matched all successful requests.
+
+See [autoscaling evidence](docs/evidence/phase-d-autoscaling.json).
+
+Results describe one synthetic local load test, not production
+availability or maximum sustainable throughput.

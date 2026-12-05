@@ -210,3 +210,59 @@ Date: 2026-12-05
 - kubernetes/api.yaml
 - kubernetes/postgres.yaml
 - scripts/load_kind_images.sh
+
+K8S-03 result: PASS.
+
+## Phase D: Verified horizontal autoscaling
+
+Date: 2026-12-05
+
+- Phase C milestone: bb8934b.
+- Metrics Server v0.9.1 installed and verified.
+- Release manifest checksum verified.
+- Resource Metrics API available.
+- HPA: minimum 2, maximum 4 replicas.
+- CPU request: 100m per inference replica.
+- CPU utilization target: 60%.
+- Scale-down stabilization: 60 seconds.
+- Load source: dedicated in-cluster Kubernetes Job.
+- Concurrent workers: 8.
+- Actual load duration: 150.009 seconds.
+- Requests attempted: 11726.
+- Successful requests: 11726.
+- Failed requests: 0.
+- Request success rate: 100.00%.
+- Throughput: 78.17 requests/second.
+- Mean latency: 28.98 ms.
+- p50 latency: 19.72 ms.
+- p95 latency: 80.97 ms.
+- p99 latency: 147.75 ms.
+- Maximum latency: 842.18 ms.
+- Automatic replica scaling: 2 -> 4 -> 3 -> 2.
+- Peak sampled CPU utilization: 531% of request.
+- Cooldown observation: 115.402 seconds.
+- Database rows before: 3.
+- Database rows after: 11729.
+- New database rows matched successful request count.
+- Final available WSL memory: 5.3 GiB.
+- Final application workloads healthy.
+
+### Limitations
+
+- Single bounded local experiment, not maximum capacity testing.
+- Request success rate is not long-term service availability.
+- Load test used repeated synthetic inference inputs.
+- CPU target and resource allocations are lab settings.
+- Metrics Server uses insecure kubelet TLS for local compatibility.
+- Replica transition times are sampled observations.
+- Duration measurements use the experiment's elapsed-time
+  counters; UTC timestamps are retained as recorded.
+
+### Evidence
+
+- docs/evidence/phase-d-autoscaling.json
+- analytics/exports/autoscaling_samples.csv
+- analytics/exports/load_test_runs.csv
+- kubernetes/hpa.yaml
+- kubernetes/metrics-server/
+- tests/kubernetes_autoscaling.py
