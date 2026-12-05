@@ -1,0 +1,57 @@
+name: aiops-dev
+
+services:
+  db:
+    image: postgres:16.16-bookworm
+
+    environment:
+      POSTGRES_DB: aiops
+      POSTGRES_USER: aiops_admin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?required}
+      DB_APP_PASSWORD: ${DB_APP_PASSWORD:?required}
+
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database/01-init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -h 127.0.0.1 -U aiops_admin -d aiops
+      interval: 5s
+      timeout: 3s
+      retries: 15
+
+  api:
+    build:
+      context: .
+
+    image: aiops-inference:v1
+
+    environment:
+      PGHOST: db
+      PGPORT: "5432"
+      PGDATABASE: aiops
+      PGUSER: aiops_app
+      PGPASSWORD: ${DB_APP_PASSWORD:?required}
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+    ports:
+      - "127.0.0.1:8000:8000"
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready', timeout=5)"
+      interval: 5s
+      timeout: 7s
+      retries: 15
+      start_period: 15s
+
+volumes:
+  pgdata:

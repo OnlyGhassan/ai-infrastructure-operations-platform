@@ -10,7 +10,7 @@ Under active development.
 
 Local Kubernetes infrastructure and the ML training pipeline have been implemented and verified.
 
-API deployment and operational experiments are pending.
+Containerized inference and PostgreSQL integration have been verified using Docker Compose. Kubernetes workload deployment is next.
 
 ## Documentation
 
@@ -39,3 +39,19 @@ See [dataset attribution](data/README.md) and
 
 These results are benchmark-specific and are not evidence
 of real-world predictive maintenance reliability.
+
+## Verified application capabilities
+
+- FastAPI inference with a versioned Random Forest model.
+- PostgreSQL prediction persistence.
+- Strict input validation.
+- Separate liveness and readiness checks.
+- Non-root inference container.
+- Restricted database application role.
+- Prometheus request, latency and database error metrics.
+- 15/15 automated integration checks passed.
+- Controlled database failure and recovery verified.
+
+See [integration evidence](docs/evidence/phase-b-integration.json).
+
+These application tests were performed in Docker Compose.

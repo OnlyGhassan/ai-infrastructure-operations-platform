@@ -91,3 +91,21 @@ Inspection date: 2026-12-05
 
 These resource measurements are point-in-time observations.
 PVC provisioning and application persistence remain untested.
+
+## Verified application runtime
+
+| Component | Version |
+|---|---|
+| Container Python | 3.12.16 |
+| FastAPI | 0.165.1 |
+| Pydantic | 2.14.4 |
+| Uvicorn | 0.55.0 |
+| Psycopg | 3.3.9 |
+| Prometheus client | 0.26.0 |
+| PostgreSQL | 16.16 |
+| Scikit-learn | 1.7.2 |
+
+Complete dependency versions: requirements-api.lock.txt.
+
+Docker Compose validation completed successfully.
+Both application and database services operated correctly.

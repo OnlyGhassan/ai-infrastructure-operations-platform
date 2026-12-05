@@ -1,0 +1,184 @@
+{
+  "environment": "Local Docker Compose",
+  "started_at_utc": "2026-12-05T15:14:55.276553+00:00",
+  "finished_at_utc": "2026-12-05T15:15:09.721033+00:00",
+  "passed": 15,
+  "failed": 0,
+  "planned_checks": 15,
+  "execution_error": null,
+  "results": [
+    {
+      "id": "B-01",
+      "description": "Application health",
+      "status": "PASS",
+      "observed": {
+        "live": [
+          200,
+          {
+            "status": "alive"
+          }
+        ],
+        "ready": [
+          200,
+          {
+            "status": "ready"
+          }
+        ]
+      },
+      "timestamp_utc": "2026-12-05T15:14:56.239468+00:00"
+    },
+    {
+      "id": "B-02",
+      "description": "Expected model version",
+      "status": "PASS",
+      "observed": {
+        "model_version": "ai4i-v1-d82acad3512b",
+        "model_type": "random_forest",
+        "classification_threshold": 0.3882993034587934,
+        "score_calibrated": false
+      },
+      "timestamp_utc": "2026-12-05T15:14:56.241130+00:00"
+    },
+    {
+      "id": "B-03",
+      "description": "API prediction matches local model",
+      "status": "PASS",
+      "observed": {
+        "request_id": "1510dfe3-0f11-4e1d-a322-9762ce1a68e7",
+        "model_version": "ai4i-v1-d82acad3512b",
+        "predicted_failure": 0,
+        "failure_score": 0.0,
+        "classification_threshold": 0.3882993034587934
+      },
+      "timestamp_utc": "2026-12-05T15:14:56.527896+00:00"
+    },
+    {
+      "id": "B-04",
+      "description": "API prediction matches local model",
+      "status": "PASS",
+      "observed": {
+        "request_id": "2795a997-1a98-4e70-b4ee-d68e68e1fddb",
+        "model_version": "ai4i-v1-d82acad3512b",
+        "predicted_failure": 1,
+        "failure_score": 0.5976521597445356,
+        "classification_threshold": 0.3882993034587934
+      },
+      "timestamp_utc": "2026-12-05T15:14:56.555904+00:00"
+    },
+    {
+      "id": "B-05",
+      "description": "Database persistence and record consistency",
+      "status": "PASS",
+      "observed": {
+        "before": 1,
+        "after": 3
+      },
+      "timestamp_utc": "2026-12-05T15:14:57.352401+00:00"
+    },
+    {
+      "id": "B-06",
+      "description": "Invalid product type",
+      "status": "PASS",
+      "observed": {
+        "http_status": 422
+      },
+      "timestamp_utc": "2026-12-05T15:14:57.548619+00:00"
+    },
+    {
+      "id": "B-07",
+      "description": "Missing required field",
+      "status": "PASS",
+      "observed": {
+        "http_status": 422
+      },
+      "timestamp_utc": "2026-12-05T15:14:57.549938+00:00"
+    },
+    {
+      "id": "B-08",
+      "description": "Negative tool wear",
+      "status": "PASS",
+      "observed": {
+        "http_status": 422
+      },
+      "timestamp_utc": "2026-12-05T15:14:57.551401+00:00"
+    },
+    {
+      "id": "B-09",
+      "description": "Unexpected field",
+      "status": "PASS",
+      "observed": {
+        "http_status": 422
+      },
+      "timestamp_utc": "2026-12-05T15:14:57.552937+00:00"
+    },
+    {
+      "id": "B-10",
+      "description": "Incorrect data type",
+      "status": "PASS",
+      "observed": {
+        "http_status": 422
+      },
+      "timestamp_utc": "2026-12-05T15:14:57.554268+00:00"
+    },
+    {
+      "id": "B-11",
+      "description": "Invalid requests do not persist records",
+      "status": "PASS",
+      "observed": {
+        "before": 3,
+        "after": 3
+      },
+      "timestamp_utc": "2026-12-05T15:14:57.974238+00:00"
+    },
+    {
+      "id": "B-12",
+      "description": "Restricted application database role",
+      "status": "PASS",
+      "observed": "t",
+      "timestamp_utc": "2026-12-05T15:14:58.151507+00:00"
+    },
+    {
+      "id": "B-13",
+      "description": "Controlled database failure",
+      "status": "PASS",
+      "observed": {
+        "prediction_status": 503,
+        "prediction_response": {
+          "detail": "Prediction persistence unavailable"
+        },
+        "readiness_status": 503,
+        "readiness_response": {
+          "detail": "Database unavailable"
+        }
+      },
+      "timestamp_utc": "2026-12-05T15:15:06.746900+00:00"
+    },
+    {
+      "id": "B-14",
+      "description": "Liveness remains healthy during DB failure",
+      "status": "PASS",
+      "observed": {
+        "status": "alive"
+      },
+      "timestamp_utc": "2026-12-05T15:15:06.751083+00:00"
+    },
+    {
+      "id": "B-15",
+      "description": "Service and persistence recovered",
+      "status": "PASS",
+      "observed": {
+        "observed_recovery_seconds": 2.3396815350006364,
+        "prediction": {
+          "request_id": "be8faaad-cfb3-4d92-acb8-8a220e344aba",
+          "model_version": "ai4i-v1-d82acad3512b",
+          "predicted_failure": 0,
+          "failure_score": 0.0,
+          "classification_threshold": 0.3882993034587934
+        },
+        "rows_before_failure": 3,
+        "rows_after_recovery": 4
+      },
+      "timestamp_utc": "2026-12-05T15:15:09.720176+00:00"
+    }
+  ]
+}

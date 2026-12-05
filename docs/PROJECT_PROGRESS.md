@@ -5,9 +5,9 @@ Started: 2026-12-05
 Maximum duration: 3 days
 Initial focused work budget: 24 hours
 
-## Current phase: Phase B
+## Current phase: Phase C
 
-Status: Phase A verified. Phase B ready to begin.
+Status: Phase B verified. Phase C ready to begin.
 
 ## Completed
 
@@ -47,11 +47,12 @@ Status: Phase A verified. Phase B ready to begin.
 
 ## Pending
 
-- Commit Phase A milestone.
-- Implement FastAPI inference service.
-- Implement PostgreSQL prediction persistence.
-- Build and test the inference container.
-- Verify health, validation and dependency failure behavior.
+- Commit Phase B milestone.
+- Stop Docker Compose services while preserving their data.
+- Load inference and PostgreSQL images into kind.
+- Deploy Kubernetes configuration, Services and workloads.
+- Verify two API replicas and PostgreSQL persistent storage.
+- Verify Kubernetes prediction and database persistence.
 - Install Power BI Desktop before Phase G.
 
 ## Roadmap
@@ -60,8 +61,8 @@ Status: Phase A verified. Phase B ready to begin.
 |---|---|---|
 | 0 | Environment and setup | VERIFIED |
 | A | ML and evaluation | VERIFIED |
-| B | API, database and Docker | NEXT |
-| C | Kubernetes deployment | NOT STARTED |
+| B | API, database and Docker | VERIFIED |
+| C | Kubernetes deployment | NEXT |
 | D | HPA and load testing | NOT STARTED |
 | E | Monitoring and recovery | NOT STARTED |
 | F | Security and backup | NOT STARTED |
@@ -71,7 +72,7 @@ Status: Phase A verified. Phase B ready to begin.
 
 ## Next checkpoint
 
-Working containerized API with verified persistence.
+Working AI inference service inside Kubernetes.
 
 Focused elapsed time has not yet been measured.
 
@@ -152,3 +153,43 @@ held-out metrics and artifact reload results.
 - analytics/exports/heldout_predictions.csv
 - artifacts/model_metadata.json
 - requirements-ml.lock.txt
+
+## Phase B: Verified API and database integration
+
+- Date: 2026-12-05.
+- Phase A milestone: 13c1534.
+- FastAPI: 0.165.1.
+- Pydantic: 2.14.4.
+- Uvicorn: 0.55.0.
+- Psycopg: 3.3.9.
+- Prometheus client: 0.26.0.
+- PostgreSQL: 16.16-bookworm.
+- Python container base: 3.12.16-slim-bookworm.
+- Inference image: aiops-inference:v1.
+- Reported image size: 693 MB.
+- Observed initial image build: 59.9 seconds.
+- Container UID/GID: 10001/10001.
+- Integration tests: 15/15 PASS.
+- API predictions matched the local model for both classes.
+- Database records matched API response IDs and values.
+- Five invalid input scenarios returned HTTP 422.
+- Invalid requests did not create database records.
+- Restricted application database privileges verified.
+- During database failure, prediction and readiness returned 503.
+- Liveness remained available with HTTP 200.
+- Database error counter increased to 1.
+- Observed restart-to-readiness recovery:
+  2.340 seconds.
+- Existing records survived database stop/start.
+- Final persisted record count: 4.
+- Evidence: docs/evidence/phase-b-integration.json.
+
+### Limitations
+
+- Tests were executed using local Docker Compose.
+- Recovery measurement is restart-to-readiness,
+  not total outage duration or production RTO.
+- Database role permissions were inspected; actual
+  denied SQL operations were not separately exercised.
+- Kubernetes persistence, scaling, RBAC and
+  disaster recovery remain to be verified.

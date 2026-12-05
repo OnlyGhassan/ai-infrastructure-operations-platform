@@ -1,0 +1,9 @@
+*
+!Dockerfile
+!requirements-api.lock.txt
+!app/
+!app/**
+app/**/__pycache__/
+!artifacts/
+!artifacts/model.joblib
+!artifacts/model_metadata.json

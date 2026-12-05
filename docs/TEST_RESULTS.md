@@ -27,7 +27,7 @@ Evidence: actual terminal outputs supplied by the developer.
 |---|---|---|
 | ML-01 | Data quality and leakage | PASS |
 | ML-02 | Model evaluation | PASS |
-| API-01 | Inference and persistence | NOT RUN |
+| API-01 | Inference and persistence | PASS |
 | K8S-01 | Kubernetes deployment | NOT RUN |
 | K8S-02 | Persistent storage | NOT RUN |
 | K8S-03 | Autoscaling | NOT RUN |
@@ -110,3 +110,49 @@ ML-02 was subsequently executed and verified.
 - analytics/exports/heldout_predictions.csv
 - artifacts/model_metadata.json
 - requirements-ml.lock.txt
+
+## API-01: Integration verification
+
+- Command: python tests/integration_api.py
+- Environment: Docker Compose
+- Result: PASS
+
+## Phase B: Verified API and database integration
+
+- Date: 2026-12-05.
+- Phase A milestone: 13c1534.
+- FastAPI: 0.165.1.
+- Pydantic: 2.14.4.
+- Uvicorn: 0.55.0.
+- Psycopg: 3.3.9.
+- Prometheus client: 0.26.0.
+- PostgreSQL: 16.16-bookworm.
+- Python container base: 3.12.16-slim-bookworm.
+- Inference image: aiops-inference:v1.
+- Reported image size: 693 MB.
+- Observed initial image build: 59.9 seconds.
+- Container UID/GID: 10001/10001.
+- Integration tests: 15/15 PASS.
+- API predictions matched the local model for both classes.
+- Database records matched API response IDs and values.
+- Five invalid input scenarios returned HTTP 422.
+- Invalid requests did not create database records.
+- Restricted application database privileges verified.
+- During database failure, prediction and readiness returned 503.
+- Liveness remained available with HTTP 200.
+- Database error counter increased to 1.
+- Observed restart-to-readiness recovery:
+  2.340 seconds.
+- Existing records survived database stop/start.
+- Final persisted record count: 4.
+- Evidence: docs/evidence/phase-b-integration.json.
+
+### Limitations
+
+- Tests were executed using local Docker Compose.
+- Recovery measurement is restart-to-readiness,
+  not total outage duration or production RTO.
+- Database role permissions were inspected; actual
+  denied SQL operations were not separately exercised.
+- Kubernetes persistence, scaling, RBAC and
+  disaster recovery remain to be verified.
