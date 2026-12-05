@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: aiops-config
+  namespace: aiops
+data:
+  PGHOST: db
+  PGPORT: "5432"
+  PGDATABASE: aiops
+  PGUSER: aiops_app
+  MODEL_DIR: /app/artifacts
+
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: aiops-api
+  namespace: aiops
+automountServiceAccountToken: false

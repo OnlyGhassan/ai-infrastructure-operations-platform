@@ -1,0 +1,3 @@
+incident_id,incident_date,phase,category,severity,incident_type,symptom,impact,probable_root_cause,resolution,recovery_seconds,status
+INC-001,2026-12-05,C,Container image management,Medium,Unplanned,Referenced content digest not found,Kubernetes application deployment blocked,Multi-platform image import incompatibility with Docker containerd image store,Export linux/amd64 images and import platform-specific archives into kind,,Resolved
+INC-002,2026-12-05,C,Database Pod recovery,Low,Controlled,Intentional PostgreSQL Pod deletion,Temporary database Pod unavailability,Planned persistence experiment,StatefulSet reconciliation and PVC reuse,6.823,Resolved

@@ -10,7 +10,7 @@ Under active development.
 
 Local Kubernetes infrastructure and the ML training pipeline have been implemented and verified.
 
-Containerized inference and PostgreSQL integration have been verified using Docker Compose. Kubernetes workload deployment is next.
+Containerized inference and PostgreSQL integration have been verified using Docker Compose. The workload has also been deployed and verified in Kubernetes.
 
 ## Documentation
 
@@ -55,3 +55,19 @@ of real-world predictive maintenance reliability.
 See [integration evidence](docs/evidence/phase-b-integration.json).
 
 These application tests were performed in Docker Compose.
+
+## Verified Kubernetes capabilities
+
+- Two inference replicas on a dedicated kind cluster.
+- Deployment, StatefulSet, Services and persistent storage.
+- Configuration and credential separation.
+- Resource requests, limits and health probes.
+- Nine Kubernetes smoke checks passed.
+- PostgreSQL Pod replacement preserved all existing records.
+- Pod replacement observed in 5.842 seconds.
+- Service readiness observed in 6.823 seconds.
+
+See [Kubernetes smoke evidence](docs/evidence/phase-c-smoke.json)
+and [persistence evidence](docs/evidence/phase-c-persistence.json).
+
+This is a single-node infrastructure lab, not a production HA cluster.

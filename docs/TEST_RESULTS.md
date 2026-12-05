@@ -28,8 +28,8 @@ Evidence: actual terminal outputs supplied by the developer.
 | ML-01 | Data quality and leakage | PASS |
 | ML-02 | Model evaluation | PASS |
 | API-01 | Inference and persistence | PASS |
-| K8S-01 | Kubernetes deployment | NOT RUN |
-| K8S-02 | Persistent storage | NOT RUN |
+| K8S-01 | Kubernetes deployment | PASS |
+| K8S-02 | Persistent storage | PASS |
 | K8S-03 | Autoscaling | NOT RUN |
 | OPS-01 | Monitoring | NOT RUN |
 | OPS-02 | Pod recovery | NOT RUN |
@@ -156,3 +156,57 @@ ML-02 was subsequently executed and verified.
   denied SQL operations were not separately exercised.
 - Kubernetes persistence, scaling, RBAC and
   disaster recovery remain to be verified.
+
+## Phase C: Verified Kubernetes deployment
+
+Date: 2026-12-05
+
+- Phase B milestone: 992ad3a.
+- Kubernetes: v1.35.8.
+- Dedicated cluster: aiops-local.
+- Namespace: aiops.
+- Inference Deployment: 2/2 ready replicas.
+- PostgreSQL StatefulSet: 1/1 ready replica.
+- ClusterIP Service with two ready API endpoints.
+- Headless PostgreSQL Service.
+- PersistentVolumeClaim: 1 GiB, Bound.
+- ConfigMaps, Secret and ServiceAccount configured.
+- API resource requests and limits configured.
+- Startup, readiness and liveness probes configured.
+- Both API replicas running as UID 10001.
+- Local port forwarding verified.
+- Kubernetes smoke tests: 9/9 PASS.
+- API predictions matched the local ML model.
+- Both prediction classes persisted successfully.
+- Image import incident INC-001 resolved.
+
+### Persistent storage and recovery
+
+- PostgreSQL Pod replacement verified using different UIDs.
+- Original PVC and PV identities remained unchanged.
+- Existing records preserved: 2.
+- Existing record checksums matched exactly.
+- Pod replacement: 5.842 seconds.
+- Observed service recovery: 6.823 seconds.
+- New prediction successfully persisted after recovery.
+- Final record count: 3.
+- Both API Pods remained running with zero container restarts.
+- Available WSL memory after the experiment: 5.4 GiB.
+
+### Limitations
+
+- Single-node Kubernetes lab, not node-level HA.
+- PostgreSQL has a single replica.
+- Local storage is not protection against node or disk loss.
+- Recovery times are observed test intervals,
+  not continuously measured client outage durations.
+- Backup/restore, HPA and formal security tests remain pending.
+
+### Evidence
+
+- docs/evidence/phase-c-smoke.json
+- docs/evidence/phase-c-persistence.json
+- analytics/exports/incidents.csv
+- kubernetes/api.yaml
+- kubernetes/postgres.yaml
+- scripts/load_kind_images.sh

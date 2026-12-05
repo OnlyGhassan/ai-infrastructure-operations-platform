@@ -1,0 +1,45 @@
+{
+  "test_id": "K8S-02",
+  "environment": "kind-aiops-local",
+  "started_at_utc": "2026-12-05T15:48:03.674531+00:00",
+  "status": "PASS",
+  "before": {
+    "count": 2,
+    "sha256": "f6d15b82930dc3aadf44dbecf50be79fa121ac55d8c3f465c3e3fb09b8ceec00",
+    "request_ids": [
+      "6919e374-89ab-4807-8965-2aa019938f70",
+      "b3301707-ee5d-4f5a-a665-7de34f2c3fe1"
+    ]
+  },
+  "storage_before": {
+    "uid": "f0cf4ba0-cb91-46ea-8882-1badf693b44c",
+    "volume": "pvc-f0cf4ba0-cb91-46ea-8882-1badf693b44c",
+    "phase": "Bound"
+  },
+  "old_pod_uid": "84d2d6fc-8780-40b1-9899-082329c1dd77",
+  "new_pod_uid": "171c7d55-98bb-4d6d-9930-dfc4bf9446ab",
+  "pod_replacement_seconds": 5.841519674000665,
+  "after": {
+    "count": 2,
+    "sha256": "f6d15b82930dc3aadf44dbecf50be79fa121ac55d8c3f465c3e3fb09b8ceec00",
+    "request_ids": [
+      "6919e374-89ab-4807-8965-2aa019938f70",
+      "b3301707-ee5d-4f5a-a665-7de34f2c3fe1"
+    ]
+  },
+  "storage_after": {
+    "uid": "f0cf4ba0-cb91-46ea-8882-1badf693b44c",
+    "volume": "pvc-f0cf4ba0-cb91-46ea-8882-1badf693b44c",
+    "phase": "Bound"
+  },
+  "service_recovery_seconds": 6.823165621000953,
+  "recovery_prediction": {
+    "request_id": "2bb14a8f-c4b0-424f-bc5f-0d55fa17d820",
+    "model_version": "ai4i-v1-d82acad3512b",
+    "predicted_failure": 0,
+    "failure_score": 0.0,
+    "classification_threshold": 0.3882993034587934
+  },
+  "final_record_count": 3,
+  "finished_at_utc": "2026-12-05T15:48:11.603399+00:00"
+}

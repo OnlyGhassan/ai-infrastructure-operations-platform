@@ -1,0 +1,122 @@
+{
+  "environment": "kind-aiops-local",
+  "namespace": "aiops",
+  "started_at_utc": "2026-12-05T15:35:29.659877+00:00",
+  "finished_at_utc": "2026-12-05T15:35:35.510966+00:00",
+  "planned_checks": 9,
+  "passed": 9,
+  "failed": 0,
+  "execution_error": null,
+  "results": [
+    {
+      "id": "C-01",
+      "description": "Two ready inference replicas",
+      "status": "PASS",
+      "observed": {
+        "ready_replicas": 2
+      },
+      "timestamp_utc": "2026-12-05T15:35:30.961899+00:00"
+    },
+    {
+      "id": "C-02",
+      "description": "Both API Pods are ready Service endpoints",
+      "status": "PASS",
+      "observed": [
+        "aiops-api-6c85c9df8b-mrk8r",
+        "aiops-api-6c85c9df8b-tkkst"
+      ],
+      "timestamp_utc": "2026-12-05T15:35:31.221364+00:00"
+    },
+    {
+      "id": "C-03",
+      "description": "PostgreSQL persistent volume bound",
+      "status": "PASS",
+      "observed": {
+        "phase": "Bound",
+        "volume": "pvc-f0cf4ba0-cb91-46ea-8882-1badf693b44c",
+        "capacity": {
+          "storage": "1Gi"
+        }
+      },
+      "timestamp_utc": "2026-12-05T15:35:31.343985+00:00"
+    },
+    {
+      "id": "C-04-1",
+      "description": "Replica readiness, model and non-root UID",
+      "status": "PASS",
+      "observed": {
+        "pod": "aiops-api-6c85c9df8b-mrk8r",
+        "model_version": "ai4i-v1-d82acad3512b",
+        "uid": "10001"
+      },
+      "timestamp_utc": "2026-12-05T15:35:32.340981+00:00"
+    },
+    {
+      "id": "C-04-2",
+      "description": "Replica readiness, model and non-root UID",
+      "status": "PASS",
+      "observed": {
+        "pod": "aiops-api-6c85c9df8b-tkkst",
+        "model_version": "ai4i-v1-d82acad3512b",
+        "uid": "10001"
+      },
+      "timestamp_utc": "2026-12-05T15:35:33.314255+00:00"
+    },
+    {
+      "id": "C-05-0",
+      "description": "Prediction through Kubernetes Service",
+      "status": "PASS",
+      "observed": {
+        "request_id": "b3301707-ee5d-4f5a-a665-7de34f2c3fe1",
+        "model_version": "ai4i-v1-d82acad3512b",
+        "predicted_failure": 0,
+        "failure_score": 0.0,
+        "classification_threshold": 0.3882993034587934
+      },
+      "timestamp_utc": "2026-12-05T15:35:34.106980+00:00"
+    },
+    {
+      "id": "C-05-1",
+      "description": "Prediction through Kubernetes Service",
+      "status": "PASS",
+      "observed": {
+        "request_id": "6919e374-89ab-4807-8965-2aa019938f70",
+        "model_version": "ai4i-v1-d82acad3512b",
+        "predicted_failure": 1,
+        "failure_score": 0.5976521597445356,
+        "classification_threshold": 0.3882993034587934
+      },
+      "timestamp_utc": "2026-12-05T15:35:34.941183+00:00"
+    },
+    {
+      "id": "C-06",
+      "description": "PostgreSQL record integrity",
+      "status": "PASS",
+      "observed": {
+        "before": 0,
+        "after": 2,
+        "request_ids": [
+          "b3301707-ee5d-4f5a-a665-7de34f2c3fe1",
+          "6919e374-89ab-4807-8965-2aa019938f70"
+        ]
+      },
+      "timestamp_utc": "2026-12-05T15:35:35.510572+00:00"
+    },
+    {
+      "id": "C-07",
+      "description": "Explicit resource requests and limits",
+      "status": "PASS",
+      "observed": {
+        "limits": {
+          "cpu": "1",
+          "memory": "768Mi"
+        },
+        "requests": {
+          "cpu": "100m",
+          "memory": "256Mi"
+        }
+      },
+      "timestamp_utc": "2026-12-05T15:35:35.510629+00:00"
+    }
+  ]
+}

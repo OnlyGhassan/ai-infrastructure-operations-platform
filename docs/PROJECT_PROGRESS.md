@@ -5,9 +5,9 @@ Started: 2026-12-05
 Maximum duration: 3 days
 Initial focused work budget: 24 hours
 
-## Current phase: Phase C
+## Current phase: Phase D
 
-Status: Phase B verified. Phase C ready to begin.
+Status: Phase C verified. Phase D ready to begin.
 
 ## Completed
 
@@ -47,12 +47,11 @@ Status: Phase B verified. Phase C ready to begin.
 
 ## Pending
 
-- Commit Phase B milestone.
-- Stop Docker Compose services while preserving their data.
-- Load inference and PostgreSQL images into kind.
-- Deploy Kubernetes configuration, Services and workloads.
-- Verify two API replicas and PostgreSQL persistent storage.
-- Verify Kubernetes prediction and database persistence.
+- Commit Phase C milestone.
+- Install and verify Kubernetes Metrics Server.
+- Configure CPU-based Horizontal Pod Autoscaler.
+- Generate bounded inference traffic inside Kubernetes.
+- Measure scaling, latency, errors and recovery.
 - Install Power BI Desktop before Phase G.
 
 ## Roadmap
@@ -62,8 +61,8 @@ Status: Phase B verified. Phase C ready to begin.
 | 0 | Environment and setup | VERIFIED |
 | A | ML and evaluation | VERIFIED |
 | B | API, database and Docker | VERIFIED |
-| C | Kubernetes deployment | NEXT |
-| D | HPA and load testing | NOT STARTED |
+| C | Kubernetes deployment | VERIFIED |
+| D | HPA and load testing | NEXT |
 | E | Monitoring and recovery | NOT STARTED |
 | F | Security and backup | NOT STARTED |
 | G | Power BI analytics | NOT STARTED |
@@ -72,7 +71,7 @@ Status: Phase B verified. Phase C ready to begin.
 
 ## Next checkpoint
 
-Working AI inference service inside Kubernetes.
+Verified CPU-based horizontal autoscaling under inference load.
 
 Focused elapsed time has not yet been measured.
 
@@ -193,3 +192,84 @@ held-out metrics and artifact reload results.
   denied SQL operations were not separately exercised.
 - Kubernetes persistence, scaling, RBAC and
   disaster recovery remain to be verified.
+
+## INC-001: Kubernetes image import incident
+
+Date: 2026-12-05
+
+- Phase B milestone committed: 992ad3a.
+- Docker Compose services stopped successfully.
+- Existing Compose database volume preserved.
+- Initial kind load docker-image operation failed.
+- Error: ctr referenced content digest not found.
+- Docker containerd image store confirmed.
+- Probable cause: multi-platform import incompatibility.
+- Resolution: docker image save --platform linux/amd64,
+  followed by kind load image-archive.
+- Inference and PostgreSQL image imports verified.
+- Kubernetes node remained Ready.
+- No cluster recreation or image rebuild required.
+- Recovery duration was not measured.
+- Incident status: RESOLVED.
+
+A reusable image-loading script was introduced.
+
+Evidence:
+- analytics/exports/incidents.csv
+- scripts/load_kind_images.sh
+
+Phase C application deployment can now continue.
+
+## Phase C: Verified Kubernetes deployment
+
+Date: 2026-12-05
+
+- Phase B milestone: 992ad3a.
+- Kubernetes: v1.35.8.
+- Dedicated cluster: aiops-local.
+- Namespace: aiops.
+- Inference Deployment: 2/2 ready replicas.
+- PostgreSQL StatefulSet: 1/1 ready replica.
+- ClusterIP Service with two ready API endpoints.
+- Headless PostgreSQL Service.
+- PersistentVolumeClaim: 1 GiB, Bound.
+- ConfigMaps, Secret and ServiceAccount configured.
+- API resource requests and limits configured.
+- Startup, readiness and liveness probes configured.
+- Both API replicas running as UID 10001.
+- Local port forwarding verified.
+- Kubernetes smoke tests: 9/9 PASS.
+- API predictions matched the local ML model.
+- Both prediction classes persisted successfully.
+- Image import incident INC-001 resolved.
+
+### Persistent storage and recovery
+
+- PostgreSQL Pod replacement verified using different UIDs.
+- Original PVC and PV identities remained unchanged.
+- Existing records preserved: 2.
+- Existing record checksums matched exactly.
+- Pod replacement: 5.842 seconds.
+- Observed service recovery: 6.823 seconds.
+- New prediction successfully persisted after recovery.
+- Final record count: 3.
+- Both API Pods remained running with zero container restarts.
+- Available WSL memory after the experiment: 5.4 GiB.
+
+### Limitations
+
+- Single-node Kubernetes lab, not node-level HA.
+- PostgreSQL has a single replica.
+- Local storage is not protection against node or disk loss.
+- Recovery times are observed test intervals,
+  not continuously measured client outage durations.
+- Backup/restore, HPA and formal security tests remain pending.
+
+### Evidence
+
+- docs/evidence/phase-c-smoke.json
+- docs/evidence/phase-c-persistence.json
+- analytics/exports/incidents.csv
+- kubernetes/api.yaml
+- kubernetes/postgres.yaml
+- scripts/load_kind_images.sh
