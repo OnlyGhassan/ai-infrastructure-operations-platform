@@ -1,0 +1,21 @@
+{
+  "environment": "kind-aiops-local",
+  "started_at_utc": "2026-12-06T11:24:17.057469+00:00",
+  "experiments": {
+    "OPS-02": {
+      "status": "FAIL",
+      "probe_job": "aiops-ops-probe-4nqq2",
+      "successful_requests_before_action": 9,
+      "action_at_utc": "2026-12-06T11:24:23.507692+00:00",
+      "deleted_pod": "aiops-api-6c85c9df8b-mrk8r",
+      "deleted_pod_uid": "5423cd50-10b8-48bc-b7de-00ae23a6ffa8",
+      "replacement_pod": "aiops-api-6c85c9df8b-p2w8q",
+      "replacement_pod_uid": "e3f28498-458d-4ca9-8432-6d1d625110a2",
+      "replacement_ready_seconds": 5.037491355000043,
+      "recovery_observed_at_utc": "2026-12-06T11:24:28.545262+00:00"
+    }
+  },
+  "status": "FAIL",
+  "execution_error": "TimeoutExpired",
+  "finished_at_utc": "2026-12-06T11:25:31.474390+00:00"
+}

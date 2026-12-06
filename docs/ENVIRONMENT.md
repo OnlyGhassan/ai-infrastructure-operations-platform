@@ -116,3 +116,13 @@ Both application and database services operated correctly.
 - Horizontal Pod Autoscaler API: autoscaling/v2.
 - Resource Metrics API: metrics.k8s.io/v1beta1.
 - Metrics Server kubelet TLS verification disabled for this local lab.
+
+## Monitoring components
+
+- Prometheus: 3.13.5.
+- Grafana: 13.3.0.
+- kube-state-metrics: 2.19.1.
+- Prometheus retention: 24 hours, 512 MB target.
+- Grafana data volume limit: 2 GiB.
+- Automatic Grafana plugin preinstallation disabled.
+- Monitoring volumes are temporary.

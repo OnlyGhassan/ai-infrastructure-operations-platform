@@ -1,0 +1,223 @@
+{
+  "incident_id": "INC-004",
+  "started_at_utc": "2026-12-06T11:58:00.739879+00:00",
+  "status": "PASS",
+  "samples": [
+    {
+      "timestamp_utc": "2026-12-06T11:58:01.623111+00:00",
+      "elapsed_seconds": 0.224,
+      "name": "grafana-7544fdc449-h7sxs",
+      "uid": "d826e8da-b0e4-4513-82e1-80ecbf05d733",
+      "ready": true,
+      "restart_count": 0
+    },
+    {
+      "timestamp_utc": "2026-12-06T11:58:16.764722+00:00",
+      "elapsed_seconds": 15.5,
+      "name": "grafana-7544fdc449-h7sxs",
+      "uid": "d826e8da-b0e4-4513-82e1-80ecbf05d733",
+      "ready": true,
+      "restart_count": 0
+    },
+    {
+      "timestamp_utc": "2026-12-06T11:58:32.067255+00:00",
+      "elapsed_seconds": 30.803,
+      "name": "grafana-7544fdc449-h7sxs",
+      "uid": "d826e8da-b0e4-4513-82e1-80ecbf05d733",
+      "ready": true,
+      "restart_count": 0
+    },
+    {
+      "timestamp_utc": "2026-12-06T11:58:47.168431+00:00",
+      "elapsed_seconds": 46.038,
+      "name": "grafana-7544fdc449-h7sxs",
+      "uid": "d826e8da-b0e4-4513-82e1-80ecbf05d733",
+      "ready": true,
+      "restart_count": 0
+    },
+    {
+      "timestamp_utc": "2026-12-06T11:59:02.497912+00:00",
+      "elapsed_seconds": 61.368,
+      "name": "grafana-7544fdc449-h7sxs",
+      "uid": "d826e8da-b0e4-4513-82e1-80ecbf05d733",
+      "ready": true,
+      "restart_count": 0
+    },
+    {
+      "timestamp_utc": "2026-12-06T11:59:17.720346+00:00",
+      "elapsed_seconds": 76.727,
+      "name": "grafana-7544fdc449-h7sxs",
+      "uid": "d826e8da-b0e4-4513-82e1-80ecbf05d733",
+      "ready": true,
+      "restart_count": 0
+    },
+    {
+      "timestamp_utc": "2026-12-06T11:59:32.955478+00:00",
+      "elapsed_seconds": 92.1,
+      "name": "grafana-7544fdc449-h7sxs",
+      "uid": "d826e8da-b0e4-4513-82e1-80ecbf05d733",
+      "ready": true,
+      "restart_count": 0
+    },
+    {
+      "timestamp_utc": "2026-12-06T11:59:48.176575+00:00",
+      "elapsed_seconds": 107.322,
+      "name": "grafana-7544fdc449-h7sxs",
+      "uid": "d826e8da-b0e4-4513-82e1-80ecbf05d733",
+      "ready": true,
+      "restart_count": 0
+    },
+    {
+      "timestamp_utc": "2026-12-06T12:00:03.280418+00:00",
+      "elapsed_seconds": 122.557,
+      "name": "grafana-7544fdc449-h7sxs",
+      "uid": "d826e8da-b0e4-4513-82e1-80ecbf05d733",
+      "ready": true,
+      "restart_count": 0
+    },
+    {
+      "timestamp_utc": "2026-12-06T12:00:18.546128+00:00",
+      "elapsed_seconds": 137.823,
+      "name": "grafana-7544fdc449-h7sxs",
+      "uid": "d826e8da-b0e4-4513-82e1-80ecbf05d733",
+      "ready": true,
+      "restart_count": 0
+    },
+    {
+      "timestamp_utc": "2026-12-06T12:00:33.554638+00:00",
+      "elapsed_seconds": 152.964,
+      "name": "grafana-7544fdc449-h7sxs",
+      "uid": "d826e8da-b0e4-4513-82e1-80ecbf05d733",
+      "ready": true,
+      "restart_count": 0
+    },
+    {
+      "timestamp_utc": "2026-12-06T12:00:48.678404+00:00",
+      "elapsed_seconds": 168.088,
+      "name": "grafana-7544fdc449-h7sxs",
+      "uid": "d826e8da-b0e4-4513-82e1-80ecbf05d733",
+      "ready": true,
+      "restart_count": 0
+    },
+    {
+      "timestamp_utc": "2026-12-06T12:01:03.795286+00:00",
+      "elapsed_seconds": 183.334,
+      "name": "grafana-7544fdc449-h7sxs",
+      "uid": "d826e8da-b0e4-4513-82e1-80ecbf05d733",
+      "ready": true,
+      "restart_count": 0
+    },
+    {
+      "timestamp_utc": "2026-12-06T12:01:19.084583+00:00",
+      "elapsed_seconds": 198.623,
+      "name": "grafana-7544fdc449-h7sxs",
+      "uid": "d826e8da-b0e4-4513-82e1-80ecbf05d733",
+      "ready": true,
+      "restart_count": 0
+    },
+    {
+      "timestamp_utc": "2026-12-06T12:01:34.334741+00:00",
+      "elapsed_seconds": 214.011,
+      "name": "grafana-7544fdc449-h7sxs",
+      "uid": "d826e8da-b0e4-4513-82e1-80ecbf05d733",
+      "ready": true,
+      "restart_count": 0
+    },
+    {
+      "timestamp_utc": "2026-12-06T12:01:49.649026+00:00",
+      "elapsed_seconds": 229.325,
+      "name": "grafana-7544fdc449-h7sxs",
+      "uid": "d826e8da-b0e4-4513-82e1-80ecbf05d733",
+      "ready": true,
+      "restart_count": 0
+    },
+    {
+      "timestamp_utc": "2026-12-06T12:02:04.926792+00:00",
+      "elapsed_seconds": 244.714,
+      "name": "grafana-7544fdc449-h7sxs",
+      "uid": "d826e8da-b0e4-4513-82e1-80ecbf05d733",
+      "ready": true,
+      "restart_count": 0
+    },
+    {
+      "timestamp_utc": "2026-12-06T12:02:20.215145+00:00",
+      "elapsed_seconds": 260.003,
+      "name": "grafana-7544fdc449-h7sxs",
+      "uid": "d826e8da-b0e4-4513-82e1-80ecbf05d733",
+      "ready": true,
+      "restart_count": 0
+    },
+    {
+      "timestamp_utc": "2026-12-06T12:02:35.370367+00:00",
+      "elapsed_seconds": 275.294,
+      "name": "grafana-7544fdc449-h7sxs",
+      "uid": "d826e8da-b0e4-4513-82e1-80ecbf05d733",
+      "ready": true,
+      "restart_count": 0
+    },
+    {
+      "timestamp_utc": "2026-12-06T12:02:50.645432+00:00",
+      "elapsed_seconds": 290.569,
+      "name": "grafana-7544fdc449-h7sxs",
+      "uid": "d826e8da-b0e4-4513-82e1-80ecbf05d733",
+      "ready": true,
+      "restart_count": 0
+    },
+    {
+      "timestamp_utc": "2026-12-06T12:03:05.964984+00:00",
+      "elapsed_seconds": 306.028,
+      "name": "grafana-7544fdc449-h7sxs",
+      "uid": "d826e8da-b0e4-4513-82e1-80ecbf05d733",
+      "ready": true,
+      "restart_count": 0
+    },
+    {
+      "timestamp_utc": "2026-12-06T12:03:21.303770+00:00",
+      "elapsed_seconds": 321.367,
+      "name": "grafana-7544fdc449-h7sxs",
+      "uid": "d826e8da-b0e4-4513-82e1-80ecbf05d733",
+      "ready": true,
+      "restart_count": 0
+    },
+    {
+      "timestamp_utc": "2026-12-06T12:03:36.631012+00:00",
+      "elapsed_seconds": 336.829,
+      "name": "grafana-7544fdc449-h7sxs",
+      "uid": "d826e8da-b0e4-4513-82e1-80ecbf05d733",
+      "ready": true,
+      "restart_count": 0
+    },
+    {
+      "timestamp_utc": "2026-12-06T12:03:51.901649+00:00",
+      "elapsed_seconds": 352.099,
+      "name": "grafana-7544fdc449-h7sxs",
+      "uid": "d826e8da-b0e4-4513-82e1-80ecbf05d733",
+      "ready": true,
+      "restart_count": 0
+    },
+    {
+      "timestamp_utc": "2026-12-06T12:04:07.501786+00:00",
+      "elapsed_seconds": 367.84,
+      "name": "grafana-7544fdc449-h7sxs",
+      "uid": "d826e8da-b0e4-4513-82e1-80ecbf05d733",
+      "ready": true,
+      "restart_count": 0
+    }
+  ],
+  "initial_pod": {
+    "name": "grafana-7544fdc449-h7sxs",
+    "uid": "d826e8da-b0e4-4513-82e1-80ecbf05d733",
+    "ready": true,
+    "restart_count": 0
+  },
+  "initial_data_usage_mib": 2,
+  "final_pod": {
+    "name": "grafana-7544fdc449-h7sxs",
+    "uid": "d826e8da-b0e4-4513-82e1-80ecbf05d733",
+    "ready": true,
+    "restart_count": 0
+  },
+  "final_data_usage_mib": 2,
+  "observation_seconds": 368.1597206639999,
+  "finished_at_utc": "2026-12-06T12:04:07.821673+00:00"
+}

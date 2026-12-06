@@ -1,0 +1,22 @@
+global:
+  scrape_interval: 10s
+  evaluation_interval: 10s
+
+scrape_configs:
+  - job_name: aiops-api
+    metrics_path: /metrics
+    dns_sd_configs:
+      - names:
+          - aiops-api-metrics.aiops.svc.cluster.local
+        type: A
+        port: 8000
+        refresh_interval: 5s
+
+  - job_name: kube-state-metrics
+    static_configs:
+      - targets:
+          - kube-state-metrics.monitoring.svc.cluster.local:8080
+
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]

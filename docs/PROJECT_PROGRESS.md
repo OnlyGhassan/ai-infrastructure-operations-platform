@@ -5,9 +5,9 @@ Started: 2026-12-05
 Maximum duration: 3 days
 Initial focused work budget: 24 hours
 
-## Current phase: Phase E
+## Current phase: Phase F
 
-Status: Phase C verified. Phase D verified. Phase E ready to begin.
+Status: Phase E verified. Phase F ready to begin.
 
 ## Completed
 
@@ -47,12 +47,11 @@ Status: Phase C verified. Phase D verified. Phase E ready to begin.
 
 ## Pending
 
-- Commit Phase D milestone.
-- Deploy Prometheus and Grafana.
-- Verify per-replica application metrics.
-- Verify Kubernetes workload state metrics.
-- Provision operational dashboard.
-- Perform API Pod failure and rollout rollback experiments.
+- Complete Phase E Git milestone.
+- Verify Kubernetes RBAC and runtime hardening.
+- Perform vulnerability and configuration scanning.
+- Execute database backup and independent restore.
+- Document infrastructure risks and recovery procedures.
 - Install Power BI Desktop before Phase G.
 
 ## Roadmap
@@ -64,8 +63,8 @@ Status: Phase C verified. Phase D verified. Phase E ready to begin.
 | B | API, database and Docker | VERIFIED |
 | C | Kubernetes deployment | VERIFIED |
 | D | HPA and load testing | VERIFIED |
-| E | Monitoring and recovery | NOT STARTED |
-| F | Security and backup | NOT STARTED |
+| E | Monitoring and recovery | VERIFIED |
+| F | Security and backup | NEXT |
 | G | Power BI analytics | NOT STARTED |
 | H | Documentation and final tests | NOT STARTED |
 | I | Optional GPU and enhancements | NOT STARTED |
@@ -328,3 +327,61 @@ Date: 2026-12-05
 - kubernetes/hpa.yaml
 - kubernetes/metrics-server/
 - tests/kubernetes_autoscaling.py
+
+
+## Phase E: Verified monitoring and incident operations
+
+Date: 2026-12-06
+
+- Phase D milestone: 429aa03.
+- Prometheus 3.13.5, Grafana 13.3.0,
+  kube-state-metrics 2.19.1 deployed.
+- Four healthy Prometheus scrape targets.
+- Eight PromQL verification queries passed.
+- Twelve-panel Grafana dashboard provisioned as code.
+- Dashboard browser rendering confirmed by user.
+- Namespace-scoped monitoring permissions configured.
+- PostgreSQL data survived overnight laptop shutdown.
+- Database record count after Phase E: 12,329.
+
+### Operational resilience
+
+- API Pod replacement: 5.126 seconds.
+- Faulty image detection: 2.778 seconds.
+- Rollback: 1.017 seconds.
+- Both original healthy replicas remained ready at fault detection.
+- 400/400 prediction requests succeeded across both experiments.
+- Net new database rows matched successful requests.
+- Working inference image restored.
+
+### Resolved incidents
+
+- INC-003: Test subprocess timeout mismatch.
+- INC-004: Grafana temporary storage limit eviction.
+- Grafana volume limit increased from 512 MiB to 2 GiB.
+- Unnecessary automatic plugin installations disabled.
+- Grafana stability observed for
+  368.160 seconds.
+- 25 successful readiness samples.
+- No Grafana Pod replacement or container restart observed.
+- Final Grafana data volume consumption:
+  2 MiB.
+
+### Limitations
+
+- Operational resilience tested under approximately 2 requests/sec.
+- Zero observed request failures does not guarantee zero downtime.
+- Monitoring history uses temporary storage.
+- Grafana stability was verified over a bounded observation window.
+- Dashboard rendering confirmed manually, not by browser automation.
+- External alert delivery has not been tested.
+- Recovery measurements are observed intervals, not production SLAs.
+
+### Evidence
+
+- docs/evidence/phase-e-monitoring.json
+- docs/evidence/phase-e-operations-attempt-1.json
+- docs/evidence/phase-e-operations.json
+- docs/evidence/phase-e-grafana-stability.json
+- analytics/exports/operational_requests.csv
+- analytics/exports/incidents.csv

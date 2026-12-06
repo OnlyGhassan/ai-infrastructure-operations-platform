@@ -87,3 +87,15 @@ See [autoscaling evidence](docs/evidence/phase-d-autoscaling.json).
 
 Results describe one synthetic local load test, not production
 availability or maximum sustainable throughput.
+
+## Verified monitoring and resilience
+
+- Prometheus per-replica metrics collection.
+- Kubernetes workload-state monitoring.
+- Provisioned twelve-panel Grafana dashboard.
+- API Pod replacement under continuous inference traffic.
+- Faulty image detection and deployment rollback.
+- 400 successful requests across both resilience experiments,
+  with zero observed client failures.
+
+See the Phase E evidence in `docs/evidence/`.

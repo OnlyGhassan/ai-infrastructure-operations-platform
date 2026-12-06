@@ -36,12 +36,12 @@ FEATURE_MAPPING = {
 results = []
 
 
-def kubectl(*args):
+def kubectl(*args, timeout=60):
     return subprocess.check_output(
         KUBE + list(args),
         cwd=ROOT,
         text=True,
-        timeout=60,
+        timeout=timeout,
     ).strip()
 
 

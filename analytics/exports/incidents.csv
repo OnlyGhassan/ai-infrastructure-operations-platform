@@ -1,3 +1,7 @@
 incident_id,incident_date,phase,category,severity,incident_type,symptom,impact,probable_root_cause,resolution,recovery_seconds,status
 INC-001,2026-12-05,C,Container image management,Medium,Unplanned,Referenced content digest not found,Kubernetes application deployment blocked,Multi-platform image import incompatibility with Docker containerd image store,Export linux/amd64 images and import platform-specific archives into kind,,Resolved
 INC-002,2026-12-05,C,Database Pod recovery,Low,Controlled,Intentional PostgreSQL Pod deletion,Temporary database Pod unavailability,Planned persistence experiment,StatefulSet reconciliation and PVC reuse,6.823,Resolved
+INC-003,2026-12-06,E,Test automation,Low,Unplanned,TimeoutExpired,Incomplete operational test,60-second subprocess timeout shorter than Job wait,Configurable subprocess timeout and successful retry,,Resolved
+INC-004,2026-12-06,E,Monitoring storage,Medium,Unplanned,Grafana Pod eviction,Intermittent dashboard availability,512 MiB EmptyDir limit exceeded during plugin installation,Disable automatic plugin downloads and increase limit to 2 GiB,,Resolved
+INC-005,2026-12-06,E,Application resilience,Low,Controlled,Intentional API Pod deletion,No client failures observed during test,Planned Pod replacement experiment,Deployment reconciliation,5.126,Resolved
+INC-006,2026-12-06,E,Deployment rollback,Low,Controlled,ErrImageNeverPull,Faulty rollout blocked; healthy replicas retained,Intentionally unavailable image tag,Rollback to working revision,1.017,Resolved

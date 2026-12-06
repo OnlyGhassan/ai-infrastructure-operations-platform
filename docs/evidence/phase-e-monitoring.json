@@ -1,0 +1,208 @@
+{
+  "test_id": "OPS-01",
+  "timestamp_utc": "2026-12-06T12:04:08.782650+00:00",
+  "environment": "kind-aiops-local",
+  "status": "PASS",
+  "targets": [
+    {
+      "job": "aiops-api",
+      "instance": "10.244.0.25:8000",
+      "health": "up",
+      "last_error": ""
+    },
+    {
+      "job": "aiops-api",
+      "instance": "10.244.0.7:8000",
+      "health": "up",
+      "last_error": ""
+    },
+    {
+      "job": "kube-state-metrics",
+      "instance": "kube-state-metrics.monitoring.svc.cluster.local:8080",
+      "health": "up",
+      "last_error": ""
+    },
+    {
+      "job": "prometheus",
+      "instance": "localhost:9090",
+      "health": "up",
+      "last_error": ""
+    }
+  ],
+  "queries": {
+    "healthy_api_targets": [
+      {
+        "metric": {},
+        "value": [
+          1796558650.577,
+          "2"
+        ]
+      }
+    ],
+    "process_memory": [
+      {
+        "metric": {
+          "__name__": "process_resident_memory_bytes",
+          "instance": "10.244.0.7:8000",
+          "job": "aiops-api"
+        },
+        "value": [
+          1796558651.081,
+          "197242880"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "process_resident_memory_bytes",
+          "instance": "10.244.0.25:8000",
+          "job": "aiops-api"
+        },
+        "value": [
+          1796558651.081,
+          "198590464"
+        ]
+      }
+    ],
+    "process_cpu": [
+      {
+        "metric": {
+          "__name__": "process_cpu_seconds_total",
+          "instance": "10.244.0.7:8000",
+          "job": "aiops-api"
+        },
+        "value": [
+          1796558651.597,
+          "12.68"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "process_cpu_seconds_total",
+          "instance": "10.244.0.25:8000",
+          "job": "aiops-api"
+        },
+        "value": [
+          1796558651.597,
+          "8.09"
+        ]
+      }
+    ],
+    "ready_replicas": [
+      {
+        "metric": {
+          "__name__": "kube_deployment_status_replicas_ready",
+          "deployment": "aiops-api",
+          "instance": "kube-state-metrics.monitoring.svc.cluster.local:8080",
+          "job": "kube-state-metrics",
+          "namespace": "aiops"
+        },
+        "value": [
+          1796558652.081,
+          "2"
+        ]
+      }
+    ],
+    "desired_replicas": [
+      {
+        "metric": {
+          "__name__": "kube_horizontalpodautoscaler_status_desired_replicas",
+          "horizontalpodautoscaler": "aiops-api",
+          "instance": "kube-state-metrics.monitoring.svc.cluster.local:8080",
+          "job": "kube-state-metrics",
+          "namespace": "aiops"
+        },
+        "value": [
+          1796558652.459,
+          "2"
+        ]
+      }
+    ],
+    "container_restarts": [
+      {
+        "metric": {
+          "__name__": "kube_pod_container_status_restarts_total",
+          "container": "api",
+          "instance": "kube-state-metrics.monitoring.svc.cluster.local:8080",
+          "job": "kube-state-metrics",
+          "namespace": "aiops",
+          "pod": "aiops-api-6c85c9df8b-tkkst",
+          "uid": "d3e3e10c-177b-4ddf-b223-67fe0b72bc94"
+        },
+        "value": [
+          1796558652.956,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "kube_pod_container_status_restarts_total",
+          "container": "api",
+          "instance": "kube-state-metrics.monitoring.svc.cluster.local:8080",
+          "job": "kube-state-metrics",
+          "namespace": "aiops",
+          "pod": "aiops-api-6c85c9df8b-hsxtg",
+          "uid": "0cd38482-e2ca-4307-b1d3-d371a81e2e50"
+        },
+        "value": [
+          1796558652.956,
+          "0"
+        ]
+      }
+    ],
+    "prediction_counters": [
+      {
+        "metric": {
+          "__name__": "aiops_predictions_total",
+          "instance": "10.244.0.7:8000",
+          "job": "aiops-api",
+          "predicted_class": "0"
+        },
+        "value": [
+          1796558653.443,
+          "304"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "aiops_predictions_total",
+          "instance": "10.244.0.25:8000",
+          "job": "aiops-api",
+          "predicted_class": "0"
+        },
+        "value": [
+          1796558653.443,
+          "199"
+        ]
+      }
+    ],
+    "latency_histograms": [
+      {
+        "metric": {
+          "__name__": "aiops_http_request_duration_seconds_count",
+          "instance": "10.244.0.7:8000",
+          "job": "aiops-api"
+        },
+        "value": [
+          1796558654.366,
+          "304"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "aiops_http_request_duration_seconds_count",
+          "instance": "10.244.0.25:8000",
+          "job": "aiops-api"
+        },
+        "value": [
+          1796558654.366,
+          "199"
+        ]
+      }
+    ]
+  },
+  "grafana_health": {
+    "database": "ok",
+    "version": "13.3.0",
+    "commit": "6f8ce3c693b493043ebcd4787566d2b6b118b0f0"
+  }
+}

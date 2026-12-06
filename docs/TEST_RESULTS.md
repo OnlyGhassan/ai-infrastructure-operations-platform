@@ -31,9 +31,9 @@ Evidence: actual terminal outputs supplied by the developer.
 | K8S-01 | Kubernetes deployment | PASS |
 | K8S-02 | Persistent storage | PASS |
 | K8S-03 | Autoscaling | NOT RUN |
-| OPS-01 | Monitoring | NOT RUN |
-| OPS-02 | Pod recovery | NOT RUN |
-| OPS-03 | Rollback | NOT RUN |
+| OPS-01 | Monitoring | PASS |
+| OPS-02 | Pod recovery | PASS |
+| OPS-03 | Rollback | PASS |
 | OPS-04 | Database dependency failure | NOT RUN |
 | SEC-01 | RBAC | NOT RUN |
 | SEC-02 | Container hardening | NOT RUN |
@@ -266,3 +266,61 @@ Date: 2026-12-05
 - kubernetes/hpa.yaml
 - kubernetes/metrics-server/
 - tests/kubernetes_autoscaling.py
+
+
+## Phase E: Verified monitoring and incident operations
+
+Date: 2026-12-06
+
+- Phase D milestone: 429aa03.
+- Prometheus 3.13.5, Grafana 13.3.0,
+  kube-state-metrics 2.19.1 deployed.
+- Four healthy Prometheus scrape targets.
+- Eight PromQL verification queries passed.
+- Twelve-panel Grafana dashboard provisioned as code.
+- Dashboard browser rendering confirmed by user.
+- Namespace-scoped monitoring permissions configured.
+- PostgreSQL data survived overnight laptop shutdown.
+- Database record count after Phase E: 12,329.
+
+### Operational resilience
+
+- API Pod replacement: 5.126 seconds.
+- Faulty image detection: 2.778 seconds.
+- Rollback: 1.017 seconds.
+- Both original healthy replicas remained ready at fault detection.
+- 400/400 prediction requests succeeded across both experiments.
+- Net new database rows matched successful requests.
+- Working inference image restored.
+
+### Resolved incidents
+
+- INC-003: Test subprocess timeout mismatch.
+- INC-004: Grafana temporary storage limit eviction.
+- Grafana volume limit increased from 512 MiB to 2 GiB.
+- Unnecessary automatic plugin installations disabled.
+- Grafana stability observed for
+  368.160 seconds.
+- 25 successful readiness samples.
+- No Grafana Pod replacement or container restart observed.
+- Final Grafana data volume consumption:
+  2 MiB.
+
+### Limitations
+
+- Operational resilience tested under approximately 2 requests/sec.
+- Zero observed request failures does not guarantee zero downtime.
+- Monitoring history uses temporary storage.
+- Grafana stability was verified over a bounded observation window.
+- Dashboard rendering confirmed manually, not by browser automation.
+- External alert delivery has not been tested.
+- Recovery measurements are observed intervals, not production SLAs.
+
+### Evidence
+
+- docs/evidence/phase-e-monitoring.json
+- docs/evidence/phase-e-operations-attempt-1.json
+- docs/evidence/phase-e-operations.json
+- docs/evidence/phase-e-grafana-stability.json
+- analytics/exports/operational_requests.csv
+- analytics/exports/incidents.csv
