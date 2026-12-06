@@ -35,10 +35,10 @@ Evidence: actual terminal outputs supplied by the developer.
 | OPS-02 | Pod recovery | PASS |
 | OPS-03 | Rollback | PASS |
 | OPS-04 | Database dependency failure | NOT RUN |
-| SEC-01 | RBAC | NOT RUN |
-| SEC-02 | Container hardening | NOT RUN |
-| SEC-03 | Vulnerability scanning | NOT RUN |
-| DR-01 | Backup and restore | NOT RUN |
+| SEC-01 | RBAC | PASS |
+| SEC-02 | Container hardening | PASS |
+| SEC-03 | Vulnerability scanning | PASS |
+| DR-01 | Backup and restore | PASS |
 | BI-01 | Power BI report | NOT RUN |
 | CI-01 | CI workflow | NOT RUN |
 | E2E-01 | Final smoke test | NOT RUN |
@@ -324,3 +324,56 @@ Date: 2026-12-06
 - docs/evidence/phase-e-grafana-stability.json
 - analytics/exports/operational_requests.csv
 - analytics/exports/incidents.csv
+
+
+## Phase F: Verified security and database recovery
+
+Date: 2026-12-06
+
+- Phase E milestone: 29a7efc.
+- 16 RBAC permission checks and two actual authorization checks passed.
+- Runtime security verified on both inference replicas.
+- Restricted PostgreSQL application permissions verified.
+- Trivy 0.77.0 installed and executed.
+- 44 priority vulnerability findings exported for assessment.
+- Original inference image: 387 findings.
+- Patched inference candidate: 376 findings.
+- Candidate high findings reduced from 84 to 78.
+- Candidate medium findings reduced from 160 to 155.
+- Critical findings unchanged.
+- Candidate model compatibility and dependency checks passed.
+- Candidate was not deployed.
+- PostgreSQL image unchanged, with 622 findings.
+- Configuration findings reduced from 32 to 31.
+- kube-state-metrics read-only root filesystem deployed.
+- Monitoring verification passed after configuration hardening.
+- Backup directory permissions: 700.
+- Backup archive permissions: 600.
+- Restored records: 12329.
+- Full restored data checksum matched the source.
+- Original database unchanged.
+- Verified recovery: 2.604 seconds.
+
+### Limitations
+
+- Residual vulnerabilities remain open.
+- SEC-03 covers scanning, assessment and demonstrated remediation,
+  not a vulnerability-free or production-approved platform.
+- Candidate image requires full regression testing before deployment.
+- Restore test used a separate database on the same server.
+- Backup is local, not offsite.
+- Full infrastructure disaster recovery remains unverified.
+
+### Documentation and evidence
+
+- docs/ASSET_REGISTER.md
+- docs/RISK_REGISTER.md
+- docs/RECOVERY_RUNBOOK.md
+- docs/evidence/phase-f-rbac.json
+- docs/evidence/phase-f-runtime.json
+- docs/evidence/phase-f-security-scan-baseline.json
+- docs/evidence/phase-f-config-rescan.json
+- docs/evidence/phase-f-image-rescan.json
+- docs/evidence/phase-f-database-recovery.json
+- analytics/exports/security_assessments.csv
+- analytics/exports/security_priority_findings.csv

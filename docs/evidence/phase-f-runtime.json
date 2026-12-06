@@ -1,0 +1,45 @@
+{
+  "test_id": "SEC-02",
+  "timestamp_utc": "2026-12-06T12:18:53.480366+00:00",
+  "status": "PASS",
+  "replicas": [
+    {
+      "pod": "aiops-api-6c85c9df8b-hsxtg",
+      "checks": {
+        "uid": 10001,
+        "gid": 10001,
+        "effective_capabilities": "0000000000000000",
+        "no_new_privileges": "1",
+        "seccomp_mode": "2",
+        "root_filesystem_readonly": true,
+        "temporary_storage_writable": true,
+        "serviceaccount_token_absent": true,
+        "database_user": "aiops_app",
+        "database_read_allowed": true,
+        "database_insert_privilege": true,
+        "database_truncate_denied": true,
+        "database_update_denied": true,
+        "database_delete_denied": true
+      }
+    },
+    {
+      "pod": "aiops-api-6c85c9df8b-tkkst",
+      "checks": {
+        "uid": 10001,
+        "gid": 10001,
+        "effective_capabilities": "0000000000000000",
+        "no_new_privileges": "1",
+        "seccomp_mode": "2",
+        "root_filesystem_readonly": true,
+        "temporary_storage_writable": true,
+        "serviceaccount_token_absent": true,
+        "database_user": "aiops_app",
+        "database_read_allowed": true,
+        "database_insert_privilege": true,
+        "database_truncate_denied": true,
+        "database_update_denied": true,
+        "database_delete_denied": true
+      }
+    }
+  ]
+}

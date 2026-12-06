@@ -126,3 +126,10 @@ Both application and database services operated correctly.
 - Grafana data volume limit: 2 GiB.
 - Automatic Grafana plugin preinstallation disabled.
 - Monitoring volumes are temporary.
+
+## Security assessment tooling
+
+- Trivy: 0.77.0.
+- Image assessments use linux/amd64 archives.
+- Raw scanner reports retained under ignored .local directories.
+- Patched image candidate retained separately from deployed image.

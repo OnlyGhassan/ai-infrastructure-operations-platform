@@ -1,0 +1,153 @@
+{
+  "test_id": "SEC-01",
+  "timestamp_utc": "2026-12-06T12:17:28.331958+00:00",
+  "status": "PASS",
+  "checks": [
+    {
+      "account": "aiops-observer",
+      "namespace": "aiops",
+      "verb": "list",
+      "resource": "pods",
+      "expected_allowed": true,
+      "actual": "yes",
+      "status": "PASS"
+    },
+    {
+      "account": "aiops-observer",
+      "namespace": "aiops",
+      "verb": "get",
+      "resource": "pods/log",
+      "expected_allowed": true,
+      "actual": "yes",
+      "status": "PASS"
+    },
+    {
+      "account": "aiops-observer",
+      "namespace": "aiops",
+      "verb": "get",
+      "resource": "deployments",
+      "expected_allowed": true,
+      "actual": "yes",
+      "status": "PASS"
+    },
+    {
+      "account": "aiops-observer",
+      "namespace": "aiops",
+      "verb": "get",
+      "resource": "statefulsets",
+      "expected_allowed": true,
+      "actual": "yes",
+      "status": "PASS"
+    },
+    {
+      "account": "aiops-observer",
+      "namespace": "aiops",
+      "verb": "list",
+      "resource": "horizontalpodautoscalers",
+      "expected_allowed": true,
+      "actual": "yes",
+      "status": "PASS"
+    },
+    {
+      "account": "aiops-observer",
+      "namespace": "aiops",
+      "verb": "list",
+      "resource": "persistentvolumeclaims",
+      "expected_allowed": true,
+      "actual": "yes",
+      "status": "PASS"
+    },
+    {
+      "account": "aiops-observer",
+      "namespace": "aiops",
+      "verb": "get",
+      "resource": "secrets",
+      "expected_allowed": false,
+      "actual": "no",
+      "status": "PASS"
+    },
+    {
+      "account": "aiops-observer",
+      "namespace": "aiops",
+      "verb": "list",
+      "resource": "secrets",
+      "expected_allowed": false,
+      "actual": "no",
+      "status": "PASS"
+    },
+    {
+      "account": "aiops-observer",
+      "namespace": "aiops",
+      "verb": "delete",
+      "resource": "pods",
+      "expected_allowed": false,
+      "actual": "no",
+      "status": "PASS"
+    },
+    {
+      "account": "aiops-observer",
+      "namespace": "aiops",
+      "verb": "patch",
+      "resource": "deployments",
+      "expected_allowed": false,
+      "actual": "no",
+      "status": "PASS"
+    },
+    {
+      "account": "aiops-observer",
+      "namespace": "aiops",
+      "verb": "create",
+      "resource": "pods/exec",
+      "expected_allowed": false,
+      "actual": "no",
+      "status": "PASS"
+    },
+    {
+      "account": "aiops-observer",
+      "namespace": "aiops",
+      "verb": "create",
+      "resource": "rolebindings",
+      "expected_allowed": false,
+      "actual": "no",
+      "status": "PASS"
+    },
+    {
+      "account": "aiops-observer",
+      "namespace": "monitoring",
+      "verb": "list",
+      "resource": "pods",
+      "expected_allowed": false,
+      "actual": "no",
+      "status": "PASS"
+    },
+    {
+      "account": "aiops-api",
+      "namespace": "aiops",
+      "verb": "list",
+      "resource": "pods",
+      "expected_allowed": false,
+      "actual": "no",
+      "status": "PASS"
+    },
+    {
+      "account": "aiops-api",
+      "namespace": "aiops",
+      "verb": "get",
+      "resource": "secrets",
+      "expected_allowed": false,
+      "actual": "no",
+      "status": "PASS"
+    },
+    {
+      "account": "aiops-api",
+      "namespace": "aiops",
+      "verb": "patch",
+      "resource": "deployments",
+      "expected_allowed": false,
+      "actual": "no",
+      "status": "PASS"
+    }
+  ],
+  "actual_pod_listing": "PASS",
+  "actual_secret_access_denied": "PASS"
+}

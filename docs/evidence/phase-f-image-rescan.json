@@ -1,0 +1,23 @@
+{
+  "timestamp_utc": "2026-12-06T13:18:28.032429+00:00",
+  "candidate_image": "aiops-inference:security-candidate",
+  "deployed": false,
+  "before": {
+    "LOW": 129,
+    "HIGH": 84,
+    "MEDIUM": 160,
+    "UNKNOWN": 12,
+    "CRITICAL": 2
+  },
+  "after": {
+    "LOW": 129,
+    "HIGH": 78,
+    "MEDIUM": 155,
+    "UNKNOWN": 12,
+    "CRITICAL": 2
+  },
+  "high_critical_before": 86,
+  "high_critical_after": 80,
+  "model_compatibility_smoke": "PASS",
+  "dependency_check": "PASS"
+}

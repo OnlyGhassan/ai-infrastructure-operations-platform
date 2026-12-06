@@ -1,0 +1,26 @@
+target,assessment_stage,finding_type,severity,finding_count,current_deployed_configuration
+Inference,Baseline,Vulnerability,CRITICAL,2,True
+Inference,Baseline,Vulnerability,HIGH,84,True
+Inference,Baseline,Vulnerability,MEDIUM,160,True
+Inference,Baseline,Vulnerability,LOW,129,True
+Inference,Baseline,Vulnerability,UNKNOWN,12,True
+Inference,Patched candidate,Vulnerability,CRITICAL,2,False
+Inference,Patched candidate,Vulnerability,HIGH,78,False
+Inference,Patched candidate,Vulnerability,MEDIUM,155,False
+Inference,Patched candidate,Vulnerability,LOW,129,False
+Inference,Patched candidate,Vulnerability,UNKNOWN,12,False
+PostgreSQL,Baseline,Vulnerability,CRITICAL,4,True
+PostgreSQL,Baseline,Vulnerability,HIGH,123,True
+PostgreSQL,Baseline,Vulnerability,MEDIUM,258,True
+PostgreSQL,Baseline,Vulnerability,LOW,215,True
+PostgreSQL,Baseline,Vulnerability,UNKNOWN,22,True
+Infrastructure,Baseline,Misconfiguration,CRITICAL,0,False
+Infrastructure,Baseline,Misconfiguration,HIGH,8,False
+Infrastructure,Baseline,Misconfiguration,MEDIUM,10,False
+Infrastructure,Baseline,Misconfiguration,LOW,14,False
+Infrastructure,Baseline,Misconfiguration,UNKNOWN,0,False
+Infrastructure,Remediated,Misconfiguration,CRITICAL,0,True
+Infrastructure,Remediated,Misconfiguration,HIGH,7,True
+Infrastructure,Remediated,Misconfiguration,MEDIUM,10,True
+Infrastructure,Remediated,Misconfiguration,LOW,14,True
+Infrastructure,Remediated,Misconfiguration,UNKNOWN,0,True

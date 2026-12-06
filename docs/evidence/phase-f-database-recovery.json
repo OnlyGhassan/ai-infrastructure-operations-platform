@@ -1,0 +1,28 @@
+{
+  "test_id": "DR-01",
+  "started_at_utc": "2026-12-06T12:23:43.218888+00:00",
+  "status": "PASS",
+  "source_before": {
+    "row_count": 12329,
+    "data_sha256": "d2cee8d1c78159d0efa3e0bede570b15187b9b70a570467c59214a716ddea47d"
+  },
+  "backup_seconds": 0.466936159999932,
+  "backup_file": ".local/backups/aiops-20261206T122343218939Z.dump",
+  "backup_size_bytes": 499976,
+  "backup_sha256": "1d98f94fd4cf12bc0d97b22f6ebb530e2bed7ce11202b9d539d3cd41216c0de3",
+  "temporary_database": "aiops_restore_b1d4e9c1f38d",
+  "restore_seconds": 0.4658597699999518,
+  "restored": {
+    "row_count": 12329,
+    "data_sha256": "d2cee8d1c78159d0efa3e0bede570b15187b9b70a570467c59214a716ddea47d"
+  },
+  "source_after": {
+    "row_count": 12329,
+    "data_sha256": "d2cee8d1c78159d0efa3e0bede570b15187b9b70a570467c59214a716ddea47d"
+  },
+  "verified_recovery_seconds": 2.6035791659996903,
+  "source_unchanged": true,
+  "all_records_restored": true,
+  "temporary_database_removed": true,
+  "finished_at_utc": "2026-12-06T12:23:47.337703+00:00"
+}

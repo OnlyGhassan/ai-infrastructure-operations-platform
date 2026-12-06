@@ -1,0 +1,60 @@
+{
+  "timestamp_utc": "2026-12-06T13:16:09.394348+00:00",
+  "remediation": "Enable read-only root filesystem for kube-state-metrics",
+  "before": {
+    "LOW": 14,
+    "MEDIUM": 10,
+    "HIGH": 8
+  },
+  "after": {
+    "LOW": 14,
+    "MEDIUM": 10,
+    "HIGH": 7
+  },
+  "before_total": 32,
+  "after_total": 31,
+  "remaining_high_critical": [
+    {
+      "target": "kubernetes/metrics-server/components.yaml",
+      "id": "KSV-0118",
+      "severity": "HIGH",
+      "title": "Default security context configured"
+    },
+    {
+      "target": "kubernetes/postgres.yaml",
+      "id": "KSV-0014",
+      "severity": "HIGH",
+      "title": "Root file system is not read-only"
+    },
+    {
+      "target": "kubernetes/postgres.yaml",
+      "id": "KSV-0118",
+      "severity": "HIGH",
+      "title": "Default security context configured"
+    },
+    {
+      "target": "kubernetes/postgres.yaml",
+      "id": "KSV-0118",
+      "severity": "HIGH",
+      "title": "Default security context configured"
+    },
+    {
+      "target": "monitoring/workloads.yaml",
+      "id": "KSV-0014",
+      "severity": "HIGH",
+      "title": "Root file system is not read-only"
+    },
+    {
+      "target": "monitoring/workloads.yaml",
+      "id": "KSV-0014",
+      "severity": "HIGH",
+      "title": "Root file system is not read-only"
+    },
+    {
+      "target": "monitoring/workloads.yaml",
+      "id": "KSV-0118",
+      "severity": "HIGH",
+      "title": "Default security context configured"
+    }
+  ]
+}

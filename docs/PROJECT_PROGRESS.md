@@ -5,9 +5,9 @@ Started: 2026-12-05
 Maximum duration: 3 days
 Initial focused work budget: 24 hours
 
-## Current phase: Phase F
+## Current phase: Phase G
 
-Status: Phase E verified. Phase F ready to begin.
+Status: Phase F verified. Phase G ready to begin.
 
 ## Completed
 
@@ -47,12 +47,13 @@ Status: Phase E verified. Phase F ready to begin.
 
 ## Pending
 
-- Complete Phase E Git milestone.
-- Verify Kubernetes RBAC and runtime hardening.
-- Perform vulnerability and configuration scanning.
-- Execute database backup and independent restore.
-- Document infrastructure risks and recovery procedures.
-- Install Power BI Desktop before Phase G.
+- Commit Phase F milestone.
+- Install and verify Power BI Desktop.
+- Export live application and monitoring datasets.
+- Build the Power BI operational and ML analytics report.
+- Verify Power Query transformations and DAX measures.
+- Complete CI and final project documentation.
+- Evaluate optional GPU/CUDA implementation.
 
 ## Roadmap
 
@@ -64,8 +65,8 @@ Status: Phase E verified. Phase F ready to begin.
 | C | Kubernetes deployment | VERIFIED |
 | D | HPA and load testing | VERIFIED |
 | E | Monitoring and recovery | VERIFIED |
-| F | Security and backup | NEXT |
-| G | Power BI analytics | NOT STARTED |
+| F | Security and backup | VERIFIED |
+| G | Power BI analytics | NEXT |
 | H | Documentation and final tests | NOT STARTED |
 | I | Optional GPU and enhancements | NOT STARTED |
 
@@ -385,3 +386,56 @@ Date: 2026-12-06
 - docs/evidence/phase-e-grafana-stability.json
 - analytics/exports/operational_requests.csv
 - analytics/exports/incidents.csv
+
+
+## Phase F: Verified security and database recovery
+
+Date: 2026-12-06
+
+- Phase E milestone: 29a7efc.
+- 16 RBAC permission checks and two actual authorization checks passed.
+- Runtime security verified on both inference replicas.
+- Restricted PostgreSQL application permissions verified.
+- Trivy 0.77.0 installed and executed.
+- 44 priority vulnerability findings exported for assessment.
+- Original inference image: 387 findings.
+- Patched inference candidate: 376 findings.
+- Candidate high findings reduced from 84 to 78.
+- Candidate medium findings reduced from 160 to 155.
+- Critical findings unchanged.
+- Candidate model compatibility and dependency checks passed.
+- Candidate was not deployed.
+- PostgreSQL image unchanged, with 622 findings.
+- Configuration findings reduced from 32 to 31.
+- kube-state-metrics read-only root filesystem deployed.
+- Monitoring verification passed after configuration hardening.
+- Backup directory permissions: 700.
+- Backup archive permissions: 600.
+- Restored records: 12329.
+- Full restored data checksum matched the source.
+- Original database unchanged.
+- Verified recovery: 2.604 seconds.
+
+### Limitations
+
+- Residual vulnerabilities remain open.
+- SEC-03 covers scanning, assessment and demonstrated remediation,
+  not a vulnerability-free or production-approved platform.
+- Candidate image requires full regression testing before deployment.
+- Restore test used a separate database on the same server.
+- Backup is local, not offsite.
+- Full infrastructure disaster recovery remains unverified.
+
+### Documentation and evidence
+
+- docs/ASSET_REGISTER.md
+- docs/RISK_REGISTER.md
+- docs/RECOVERY_RUNBOOK.md
+- docs/evidence/phase-f-rbac.json
+- docs/evidence/phase-f-runtime.json
+- docs/evidence/phase-f-security-scan-baseline.json
+- docs/evidence/phase-f-config-rescan.json
+- docs/evidence/phase-f-image-rescan.json
+- docs/evidence/phase-f-database-recovery.json
+- analytics/exports/security_assessments.csv
+- analytics/exports/security_priority_findings.csv

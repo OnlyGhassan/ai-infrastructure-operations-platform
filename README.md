@@ -99,3 +99,16 @@ availability or maximum sustainable throughput.
   with zero observed client failures.
 
 See the Phase E evidence in `docs/evidence/`.
+
+## Verified security and recovery
+
+- Kubernetes namespace-scoped RBAC with 18 successful checks.
+- Actual runtime security controls verified on two API replicas.
+- Trivy vulnerability and configuration assessment.
+- High-severity configuration findings reduced from 8 to 7.
+- Separate patched image candidate reduced findings from 387 to 376.
+- PostgreSQL backup and restoration of 12,329 identical records.
+- Asset register, risk register and recovery runbook.
+
+Residual vulnerabilities remain. The patched candidate is not deployed.
+See [Risk register](docs/RISK_REGISTER.md) for limitations.
