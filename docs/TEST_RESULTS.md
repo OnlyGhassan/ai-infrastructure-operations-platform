@@ -30,11 +30,11 @@ Evidence: actual terminal outputs supplied by the developer.
 | API-01 | Inference and persistence | PASS |
 | K8S-01 | Kubernetes deployment | PASS |
 | K8S-02 | Persistent storage | PASS |
-| K8S-03 | Autoscaling | NOT RUN |
+| K8S-03 | Autoscaling | PASS |
 | OPS-01 | Monitoring | PASS |
 | OPS-02 | Pod recovery | PASS |
 | OPS-03 | Rollback | PASS |
-| OPS-04 | Database dependency failure | NOT RUN |
+| OPS-04 | Database dependency failure (Docker Compose) | PASS |
 | SEC-01 | RBAC | PASS |
 | SEC-02 | Container hardening | PASS |
 | SEC-03 | Vulnerability scanning | PASS |
@@ -410,3 +410,16 @@ Date: 2026-12-07
 - analytics/powerbi/
 - docs/evidence/phase-g-data-export.json
 - docs/evidence/phase-g-powerbi-validation.json
+
+
+## Final acceptance summary
+
+Core technical implementation completed and verified.
+
+- K8S-03: Horizontal autoscaling verified in Phase D.
+- OPS-04: Database dependency failure and recovery verified
+  in Docker Compose; not separately exercised in Kubernetes.
+- GPU-04: Optional Kubernetes GPU scheduling not implemented.
+- GPU-05: GPU monitoring passed with telemetry limitations.
+- CI-01: Hosted GitHub Actions execution passed.
+- E2E-01: All 11 final Kubernetes checks passed.
