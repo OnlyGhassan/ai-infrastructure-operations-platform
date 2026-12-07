@@ -1,0 +1,20 @@
+{
+  "test_id": "GPU-05",
+  "status": "PASS",
+  "scope": "Device telemetry capture with limitations",
+  "samples": 60,
+  "sampling_interval_requested_seconds": 1,
+  "observed_peak_utilization_percent": 98.0,
+  "observed_peak_memory_mib": 287.0,
+  "observed_peak_temperature_c": 67.0,
+  "invalid_utilization_samples": 7,
+  "power_samples_above_reported_78w_cap": 3,
+  "power_statistics_reliable": false,
+  "limitations": [
+    "Some utilization readings returned Unknown Error.",
+    "Implausible power readings were observed.",
+    "Power statistics are not reported.",
+    "Sampling gaps exist.",
+    "Observed peaks may differ from actual instantaneous peaks."
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "timestamp_utc": "2026-12-07T20:15:32.232986+00:00",
+  "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "gpu_memory_bytes": 6438780928,
+  "compute_capability": [
+    8,
+    9
+  ],
+  "torch_version": "2.8.0+cu126",
+  "torchvision_version": "0.23.0+cu126",
+  "cuda_runtime": "12.6",
+  "cpu_threads": 4,
+  "precision": "float32",
+  "tf32_enabled": false,
+  "cuda_computation": {
+    "status": "PASS",
+    "operation": "Matrix multiplication",
+    "matrix_size": 1024,
+    "maximum_absolute_error": 6.103515625e-05,
+    "output_device": "cuda:0"
+  },
+  "model": {
+    "architecture": "ResNet-18",
+    "weights": "ResNet18_Weights.IMAGENET1K_V1",
+    "weights_url": "https://download.pytorch.org/models/resnet18-f37072fd.pth",
+    "weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+    "parameters": 11689512,
+    "input_type": "Synthetic tensors",
+    "input_shape": [
+      3,
+      224,
+      224
+    ]
+  },
+  "inference_benchmarks": [
+    {
+      "batch_size": 1,
+      "output_shape": [
+        1,
+        1000
+      ],
+      "numerical_validation": "PASS",
+      "top1_agreement": 1.0,
+      "cpu": {
+        "warmup_iterations": 5,
+        "measured_iterations": 20,
+        "mean_ms": 13.32938674986508,
+        "median_ms": 12.348663499324175,
+        "p95_ms": 19.025476000024355,
+        "throughput_images_per_second": 75.02220610487741
+      },
+      "gpu": {
+        "warmup_iterations": 5,
+        "measured_iterations": 20,
+        "mean_ms": 2.0706719000372686,
+        "median_ms": 1.9308285000079195,
+        "p95_ms": 2.50881400097569,
+        "throughput_images_per_second": 482.9350318522223,
+        "peak_allocated_memory_mib": 79.8759765625,
+        "peak_reserved_memory_mib": 96.0
+      },
+      "gpu_speedup": 6.437227814616683
+    },
+    {
+      "batch_size": 16,
+      "output_shape": [
+        16,
+        1000
+      ],
+      "numerical_validation": "PASS",
+      "top1_agreement": 1.0,
+      "cpu": {
+        "warmup_iterations": 5,
+        "measured_iterations": 20,
+        "mean_ms": 211.9915072998083,
+        "median_ms": 214.3314789991564,
+        "p95_ms": 245.5856180004048,
+        "throughput_images_per_second": 75.47472162350378
+      },
+      "gpu": {
+        "warmup_iterations": 5,
+        "measured_iterations": 20,
+        "mean_ms": 12.826803000007203,
+        "median_ms": 13.216548500167846,
+        "p95_ms": 13.513408001017524,
+        "throughput_images_per_second": 1247.3879890406843,
+        "peak_allocated_memory_mib": 162.125,
+        "peak_reserved_memory_mib": 186.0
+      },
+      "gpu_speedup": 16.52722874902571
+    }
+  ],
+  "memory_observation": {
+    "allocated_mib": 52.8154296875,
+    "reserved_mib": 64.0
+  },
+  "status": "PASS",
+  "limitations": [
+    "Synthetic inputs; no image classification accuracy assessment.",
+    "Timing excludes model loading and host-device transfers.",
+    "CPU baseline restricted to four threads.",
+    "Single laptop and single GPU.",
+    "PyTorch allocator memory is not total device memory.",
+    "Separate experiment from CPU-based predictive maintenance API."
+  ],
+  "container_image": "pytorch/pytorch:2.8.0-cuda12.6-cudnn9-runtime@sha256:dab81780fd94483b67b4b5679cc0024939b08e48540d39476d284cb29002ed69",
+  "host_driver_version": "572.16",
+  "previous_execution": {
+    "source": "User-reported terminal output",
+    "batch_1": {
+      "cpu_mean_ms": 18.18454970007224,
+      "gpu_mean_ms": 2.3792329503521614,
+      "speedup": 7.643030371355885,
+      "numerical_validation": "PASS"
+    },
+    "batch_16": {
+      "cpu_mean_ms": 198.22292940025363,
+      "gpu_mean_ms": 12.833384750047117,
+      "speedup": 15.445880666791812,
+      "numerical_validation": "PASS"
+    }
+  }
+}

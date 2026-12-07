@@ -16,10 +16,10 @@ Evidence: actual terminal outputs supplied by the developer.
 | ENV-08 | Kubernetes tools | PASS | kind v0.33.0; kubectl v1.35.8; checksums verified |
 | ENV-09 | Power BI availability | PASS | Installed and verified |
 | GPU-01 | GPU visibility | PASS | Windows and WSL nvidia-smi; /dev/dxg |
-| GPU-02 | Docker CUDA computation | NOT RUN | Pending |
-| GPU-03 | GPU model inference | NOT RUN | Pending |
-| GPU-04 | Kubernetes GPU scheduling | NOT RUN | Pending |
-| GPU-05 | GPU monitoring | NOT RUN | Pending |
+| GPU-02 | Docker CUDA computation | PASS | N-body simulation and CUDA matrix numerical validation |
+| GPU-03 | GPU model inference | PASS | ResNet-18 FP32; 6.44x and 16.53x measured speedups |
+| GPU-04 | Kubernetes GPU scheduling | NOT RUN | Optional; existing CPU Kubernetes cluster preserved |
+| GPU-05 | GPU monitoring | PASS | Utilization, memory and temperature; unreliable power telemetry |
 
 ## Implementation acceptance tests
 

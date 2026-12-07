@@ -1,0 +1,11 @@
+{
+  "test_id": "GPU-02",
+  "status": "PASS",
+  "image_digest": "sha256:59261e419d6d48a772aad5bb213f9f1588fcdb042b115ceb7166c89a51f03363",
+  "simulation_bodies": 20480,
+  "iterations": 10,
+  "elapsed_ms": 14.446,
+  "billion_interactions_per_second": 290.352,
+  "reported_gflops": 5807.046,
+  "limitation": "CUDA sample result, not standardized peak GPU performance."
+}
