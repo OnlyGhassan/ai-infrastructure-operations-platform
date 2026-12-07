@@ -112,3 +112,13 @@ See the Phase E evidence in `docs/evidence/`.
 
 Residual vulnerabilities remain. The patched candidate is not deployed.
 See [Risk register](docs/RISK_REGISTER.md) for limitations.
+
+
+## Power BI analytics
+
+Two interactive analytical report pages covering infrastructure
+operations, scalability, security, recovery and ML quality.
+
+All 26 reported DAX validation checks matched expected results.
+
+See [Power BI report and instructions](analytics/powerbi/README.md).

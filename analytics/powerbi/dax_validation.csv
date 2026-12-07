@@ -1,0 +1,27 @@
+metric,actual,expected,status
+Load Requests,11726,11726,PASS
+Load Success Rate,1,1,PASS
+Load Throughput,78.17,78.17,PASS
+Load P95 Latency,80.97,80.97,PASS
+Peak Ready Replicas,4,4,PASS
+Peak CPU Utilization,531,531,PASS
+Probe Requests,400,400,PASS
+Probe Success Rate,1,1,PASS
+Total Incidents,6,6,PASS
+Unplanned Incidents,3,3,PASS
+Restored Records,12329,12329,PASS
+Verified Recovery Time,2.604,2.604,PASS
+Inference Baseline Findings,387,387,PASS
+Inference Candidate Findings,376,376,PASS
+Candidate Finding Reduction,11,11,PASS
+Persisted Predictions,12329,12329,PASS
+Mean Processing Time,12.3,12.3,PASS
+Test Observations,2000,2000,PASS
+True Positives,48,48,PASS
+True Negatives,1911,1911,PASS
+False Positives,21,21,PASS
+False Negatives,20,20,PASS
+Model Accuracy (%),97.95,97.95,PASS
+Model Precision (%),69.57,69.57,PASS
+Model Recall (%),70.59,70.59,PASS
+Model F1 (%),70.07,70.07,PASS

@@ -5,9 +5,9 @@ Started: 2026-12-05
 Maximum duration: 3 days
 Initial focused work budget: 24 hours
 
-## Current phase: Phase G
+## Current phase: Phase H
 
-Status: Phase F verified. Phase G ready to begin.
+Status: Phase G verified. Phase H ready to begin.
 
 ## Completed
 
@@ -47,13 +47,12 @@ Status: Phase F verified. Phase G ready to begin.
 
 ## Pending
 
-- Commit Phase F milestone.
-- Install and verify Power BI Desktop.
-- Export live application and monitoring datasets.
-- Build the Power BI operational and ML analytics report.
-- Verify Power Query transformations and DAX measures.
-- Complete CI and final project documentation.
-- Evaluate optional GPU/CUDA implementation.
+- Commit Phase G milestone.
+- Implement and verify GitHub Actions CI.
+- Complete final end-to-end testing.
+- Perform GPU/CUDA experiments.
+- Finalize reproducibility and project completion report.
+- Review repository content before public publication.
 
 ## Roadmap
 
@@ -66,8 +65,8 @@ Status: Phase F verified. Phase G ready to begin.
 | D | HPA and load testing | VERIFIED |
 | E | Monitoring and recovery | VERIFIED |
 | F | Security and backup | VERIFIED |
-| G | Power BI analytics | NEXT |
-| H | Documentation and final tests | NOT STARTED |
+| G | Power BI analytics | VERIFIED |
+| H | Documentation and final tests | NEXT |
 | I | Optional GPU and enhancements | NOT STARTED |
 
 ## Next checkpoint
@@ -439,3 +438,36 @@ Date: 2026-12-06
 - docs/evidence/phase-f-database-recovery.json
 - analytics/exports/security_assessments.csv
 - analytics/exports/security_priority_findings.csv
+
+
+## Phase G: Verified Power BI analytics
+
+Date: 2026-12-07
+
+- Power BI Desktop installed and working.
+- PostgreSQL export: 12,329 prediction records.
+- Prometheus export: 308 samples, nine queries.
+- Twelve analytical tables imported.
+- Parameterized Power Query M function implemented.
+- Explicit data typing and UTC normalization.
+- One-to-many load-run relationship configured.
+- DAX measures implemented for infrastructure and ML analytics.
+- Two interactive analytical report pages created.
+- Product-type slicer behavior verified.
+- All 26 reported DAX validation checks passed.
+- PBIX report and four evidence screenshots retained.
+
+### Analytical boundaries
+
+- Operational predictions are synthetic test traffic.
+- Model quality uses 2,000 separate held-out observations.
+- Request success rate is not long-term availability.
+- Candidate image findings do not describe the deployed image.
+- Missing monitoring observations and recovery durations remain null.
+- Historical snapshots are not a continuous live Power BI connection.
+
+### Evidence
+
+- analytics/powerbi/
+- docs/evidence/phase-g-data-export.json
+- docs/evidence/phase-g-powerbi-validation.json

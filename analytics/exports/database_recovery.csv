@@ -1,0 +1,2 @@
+test_id,timestamp_utc,records_backed_up,records_restored,backup_size_bytes,backup_seconds,restore_seconds,verified_recovery_seconds,integrity_verified,status
+DR-01,2026-12-06T12:23:43.218888+00:00,12329,12329,499976,0.466936159999932,0.4658597699999518,2.6035791659996903,True,PASS

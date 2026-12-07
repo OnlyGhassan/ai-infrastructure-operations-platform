@@ -1,0 +1,17 @@
+{
+  "exported_at_utc": "2026-12-06T13:51:40.052654+00:00",
+  "predictions": {
+    "rows": 12329,
+    "normal_predictions": 12328,
+    "failure_predictions": 1,
+    "mean_processing_ms": 12.301489510585833
+  },
+  "monitoring": {
+    "samples": 308,
+    "requested_window_hours": 4,
+    "sample_interval_seconds": 30,
+    "query_count": 9,
+    "missing_values_preserved": true
+  },
+  "status": "PASS"
+}

@@ -1,0 +1,167 @@
+{
+  "test_id": "BI-01",
+  "date": "2026-12-07",
+  "status": "PASS",
+  "checks_passed": 26,
+  "checks_failed": 0,
+  "verification_method": "Executed Power BI DAX query; user-reported output",
+  "report_pages": 2,
+  "checks": [
+    {
+      "metric": "Load Requests",
+      "actual": 11726,
+      "expected": 11726,
+      "status": "PASS"
+    },
+    {
+      "metric": "Load Success Rate",
+      "actual": 1,
+      "expected": 1,
+      "status": "PASS"
+    },
+    {
+      "metric": "Load Throughput",
+      "actual": 78.17,
+      "expected": 78.17,
+      "status": "PASS"
+    },
+    {
+      "metric": "Load P95 Latency",
+      "actual": 80.97,
+      "expected": 80.97,
+      "status": "PASS"
+    },
+    {
+      "metric": "Peak Ready Replicas",
+      "actual": 4,
+      "expected": 4,
+      "status": "PASS"
+    },
+    {
+      "metric": "Peak CPU Utilization",
+      "actual": 531,
+      "expected": 531,
+      "status": "PASS"
+    },
+    {
+      "metric": "Probe Requests",
+      "actual": 400,
+      "expected": 400,
+      "status": "PASS"
+    },
+    {
+      "metric": "Probe Success Rate",
+      "actual": 1,
+      "expected": 1,
+      "status": "PASS"
+    },
+    {
+      "metric": "Total Incidents",
+      "actual": 6,
+      "expected": 6,
+      "status": "PASS"
+    },
+    {
+      "metric": "Unplanned Incidents",
+      "actual": 3,
+      "expected": 3,
+      "status": "PASS"
+    },
+    {
+      "metric": "Restored Records",
+      "actual": 12329,
+      "expected": 12329,
+      "status": "PASS"
+    },
+    {
+      "metric": "Verified Recovery Time",
+      "actual": 2.604,
+      "expected": 2.604,
+      "status": "PASS"
+    },
+    {
+      "metric": "Inference Baseline Findings",
+      "actual": 387,
+      "expected": 387,
+      "status": "PASS"
+    },
+    {
+      "metric": "Inference Candidate Findings",
+      "actual": 376,
+      "expected": 376,
+      "status": "PASS"
+    },
+    {
+      "metric": "Candidate Finding Reduction",
+      "actual": 11,
+      "expected": 11,
+      "status": "PASS"
+    },
+    {
+      "metric": "Persisted Predictions",
+      "actual": 12329,
+      "expected": 12329,
+      "status": "PASS"
+    },
+    {
+      "metric": "Mean Processing Time",
+      "actual": 12.3,
+      "expected": 12.3,
+      "status": "PASS"
+    },
+    {
+      "metric": "Test Observations",
+      "actual": 2000,
+      "expected": 2000,
+      "status": "PASS"
+    },
+    {
+      "metric": "True Positives",
+      "actual": 48,
+      "expected": 48,
+      "status": "PASS"
+    },
+    {
+      "metric": "True Negatives",
+      "actual": 1911,
+      "expected": 1911,
+      "status": "PASS"
+    },
+    {
+      "metric": "False Positives",
+      "actual": 21,
+      "expected": 21,
+      "status": "PASS"
+    },
+    {
+      "metric": "False Negatives",
+      "actual": 20,
+      "expected": 20,
+      "status": "PASS"
+    },
+    {
+      "metric": "Model Accuracy (%)",
+      "actual": 97.95,
+      "expected": 97.95,
+      "status": "PASS"
+    },
+    {
+      "metric": "Model Precision (%)",
+      "actual": 69.57,
+      "expected": 69.57,
+      "status": "PASS"
+    },
+    {
+      "metric": "Model Recall (%)",
+      "actual": 70.59,
+      "expected": 70.59,
+      "status": "PASS"
+    },
+    {
+      "metric": "Model F1 (%)",
+      "actual": 70.07,
+      "expected": 70.07,
+      "status": "PASS"
+    }
+  ]
+}

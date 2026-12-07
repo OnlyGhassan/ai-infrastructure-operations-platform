@@ -14,7 +14,7 @@ Evidence: actual terminal outputs supplied by the developer.
 | ENV-06 | VS Code WSL | PASS | Linux server compatibility passed |
 | ENV-07 | Virtual environment | PASS | Python 3.12.3 and pip 24.0 inside .venv |
 | ENV-08 | Kubernetes tools | PASS | kind v0.33.0; kubectl v1.35.8; checksums verified |
-| ENV-09 | Power BI availability | BLOCKED | Desktop not installed |
+| ENV-09 | Power BI availability | PASS | Desktop not installed |
 | GPU-01 | GPU visibility | PASS | Windows and WSL nvidia-smi; /dev/dxg |
 | GPU-02 | Docker CUDA computation | NOT RUN | Pending |
 | GPU-03 | GPU model inference | NOT RUN | Pending |
@@ -39,7 +39,7 @@ Evidence: actual terminal outputs supplied by the developer.
 | SEC-02 | Container hardening | PASS |
 | SEC-03 | Vulnerability scanning | PASS |
 | DR-01 | Backup and restore | PASS |
-| BI-01 | Power BI report | NOT RUN |
+| BI-01 | Power BI report | PASS |
 | CI-01 | CI workflow | NOT RUN |
 | E2E-01 | Final smoke test | NOT RUN |
 
@@ -377,3 +377,36 @@ Date: 2026-12-06
 - docs/evidence/phase-f-database-recovery.json
 - analytics/exports/security_assessments.csv
 - analytics/exports/security_priority_findings.csv
+
+
+## Phase G: Verified Power BI analytics
+
+Date: 2026-12-07
+
+- Power BI Desktop installed and working.
+- PostgreSQL export: 12,329 prediction records.
+- Prometheus export: 308 samples, nine queries.
+- Twelve analytical tables imported.
+- Parameterized Power Query M function implemented.
+- Explicit data typing and UTC normalization.
+- One-to-many load-run relationship configured.
+- DAX measures implemented for infrastructure and ML analytics.
+- Two interactive analytical report pages created.
+- Product-type slicer behavior verified.
+- All 26 reported DAX validation checks passed.
+- PBIX report and four evidence screenshots retained.
+
+### Analytical boundaries
+
+- Operational predictions are synthetic test traffic.
+- Model quality uses 2,000 separate held-out observations.
+- Request success rate is not long-term availability.
+- Candidate image findings do not describe the deployed image.
+- Missing monitoring observations and recovery durations remain null.
+- Historical snapshots are not a continuous live Power BI connection.
+
+### Evidence
+
+- analytics/powerbi/
+- docs/evidence/phase-g-data-export.json
+- docs/evidence/phase-g-powerbi-validation.json

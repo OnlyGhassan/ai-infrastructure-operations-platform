@@ -133,3 +133,8 @@ Both application and database services operated correctly.
 - Image assessments use linux/amd64 archives.
 - Raw scanner reports retained under ignored .local directories.
 - Patched image candidate retained separately from deployed image.
+
+
+## Business intelligence
+
+- Power BI Desktop installed and verified on Windows.
