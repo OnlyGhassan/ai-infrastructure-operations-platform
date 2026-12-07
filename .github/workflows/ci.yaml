@@ -10,10 +10,6 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: aiops-ci-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
   verify:
     name: ML, integration and security verification
