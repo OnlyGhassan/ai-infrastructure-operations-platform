@@ -1,0 +1,110 @@
+{
+  "test_id": "CI-01",
+  "status": "PASS",
+  "run_id": 47901748698,
+  "run_url": "https://github.com/OnlyGhassan/ai-infrastructure-operations-platform/actions/runs/47901748698",
+  "commit": "acc0b96194140308f366bfb23328afaeef1920f4",
+  "trigger": "workflow_dispatch",
+  "runner": "ubuntu-24.04",
+  "created_at": "2026-12-07T19:38:34Z",
+  "completed_at": "2026-12-07T19:41:05Z",
+  "model_version": "ai4i-v1-d82acad3512b",
+  "model_sha256": "d82acad3512b5387ad27dd7b4cf54ee50485df2af88faacdc97be7214cd10b41",
+  "test_metrics": {
+    "threshold": 0.38829930345879343,
+    "accuracy": 0.9795,
+    "precision": 0.6956521739130435,
+    "recall": 0.7058823529411765,
+    "f1": 0.7007299270072993,
+    "average_precision": 0.7387369147825066,
+    "roc_auc": 0.9661239495798319,
+    "true_negatives": 1911,
+    "false_positives": 21,
+    "false_negatives": 20,
+    "true_positives": 48
+  },
+  "integration_passed": 15,
+  "integration_failed": 0,
+  "security_scan_completed": true,
+  "security_gate_enforced": false,
+  "jobs": [
+    {
+      "name": "ML, integration and security verification",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Checkout repository",
+          "conclusion": "success"
+        },
+        {
+          "name": "Remove historical output copies",
+          "conclusion": "success"
+        },
+        {
+          "name": "Set up Python",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install dependencies",
+          "conclusion": "success"
+        },
+        {
+          "name": "Validate Python and Bash source",
+          "conclusion": "success"
+        },
+        {
+          "name": "Download and verify dataset",
+          "conclusion": "success"
+        },
+        {
+          "name": "Reproduce machine learning pipeline",
+          "conclusion": "success"
+        },
+        {
+          "name": "Generate temporary database credentials",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build and start application",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run application integration tests",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install Trivy",
+          "conclusion": "success"
+        },
+        {
+          "name": "Scan application and infrastructure",
+          "conclusion": "success"
+        },
+        {
+          "name": "Upload verification evidence",
+          "conclusion": "success"
+        },
+        {
+          "name": "Clean up temporary CI workloads",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Set up Python",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Checkout repository",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ]
+}

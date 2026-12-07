@@ -40,8 +40,8 @@ Evidence: actual terminal outputs supplied by the developer.
 | SEC-03 | Vulnerability scanning | PASS |
 | DR-01 | Backup and restore | PASS |
 | BI-01 | Power BI report | PASS |
-| CI-01 | CI workflow | NOT RUN |
-| E2E-01 | Final smoke test | NOT RUN |
+| CI-01 | CI workflow | PASS | GitHub Actions run 47901748698; integration 15/15 |
+| E2E-01 | Final smoke test | PASS | Kubernetes end-to-end checks 11/11 |
 
 GPU visibility is not proof of CUDA computation,
 GPU inference or Kubernetes GPU allocation.

@@ -122,3 +122,16 @@ operations, scalability, security, recovery and ML quality.
 All 26 reported DAX validation checks matched expected results.
 
 See [Power BI report and instructions](analytics/powerbi/README.md).
+
+## Continuous integration
+
+GitHub Actions reproduces the ML pipeline, validates the
+dataset checksum, builds the inference container, runs
+application integration tests, and performs security scans.
+
+Verified hosted execution: 15/15 integration checks.
+Final local Kubernetes verification: 11/11 checks.
+
+Evidence is available in docs/evidence/.
+Security scanning is an assessment, not a vulnerability-free
+deployment certification.

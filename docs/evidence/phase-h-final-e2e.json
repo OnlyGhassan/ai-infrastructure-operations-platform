@@ -1,0 +1,56 @@
+{
+  "test_id": "E2E-01",
+  "status": "PASS",
+  "timestamp_utc": "2026-12-07T19:45:15.742232+00:00",
+  "model_version": "ai4i-v1-d82acad3512b",
+  "checks_passed": 11,
+  "checks_failed": 0,
+  "database_rows_before": 12329,
+  "database_rows_after": 12330,
+  "checks": [
+    {
+      "check": "Liveness endpoint",
+      "status": "PASS"
+    },
+    {
+      "check": "Readiness endpoint",
+      "status": "PASS"
+    },
+    {
+      "check": "Deployed model version",
+      "status": "PASS"
+    },
+    {
+      "check": "Successful prediction",
+      "status": "PASS"
+    },
+    {
+      "check": "Prediction class",
+      "status": "PASS"
+    },
+    {
+      "check": "Prediction score",
+      "status": "PASS"
+    },
+    {
+      "check": "Prediction persisted exactly once",
+      "status": "PASS"
+    },
+    {
+      "check": "Database increased by one record",
+      "status": "PASS"
+    },
+    {
+      "check": "Invalid input rejected",
+      "status": "PASS"
+    },
+    {
+      "check": "Invalid input not persisted",
+      "status": "PASS"
+    },
+    {
+      "check": "Prometheus metrics exposed",
+      "status": "PASS"
+    }
+  ]
+}
