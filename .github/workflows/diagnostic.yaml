@@ -1,0 +1,20 @@
+name: Runner Diagnostic
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diagnostic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+
+    steps:
+      - name: Verify runner
+        run: |
+          echo "GitHub Actions runner is working"
+          uname -a
+          python3 --version
+          docker --version
