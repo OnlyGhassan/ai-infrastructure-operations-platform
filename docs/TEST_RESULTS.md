@@ -14,7 +14,7 @@ Evidence: actual terminal outputs supplied by the developer.
 | ENV-06 | VS Code WSL | PASS | Linux server compatibility passed |
 | ENV-07 | Virtual environment | PASS | Python 3.12.3 and pip 24.0 inside .venv |
 | ENV-08 | Kubernetes tools | PASS | kind v0.33.0; kubectl v1.35.8; checksums verified |
-| ENV-09 | Power BI availability | PASS | Desktop not installed |
+| ENV-09 | Power BI availability | PASS | Installed and verified |
 | GPU-01 | GPU visibility | PASS | Windows and WSL nvidia-smi; /dev/dxg |
 | GPU-02 | Docker CUDA computation | NOT RUN | Pending |
 | GPU-03 | GPU model inference | NOT RUN | Pending |
